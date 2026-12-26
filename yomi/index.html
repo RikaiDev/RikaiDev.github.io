@@ -40,11 +40,19 @@
       {
         "@type": "SoftwareApplication",
         "@id": "https://rikaidev.github.io/yomi/#software",
-        "name": "Yomi — Personal LINE MCP Server", "alternateName": ["Yomi", "読み", "@rikaidev/yomi", "LINE MCP for personal chats"],
+        "name": "Yomi — Personal LINE MCP Server",
+        "alternateName": [
+          "Yomi",
+          "読み",
+          "@rikaidev/yomi",
+          "LINE MCP for personal chats"
+        ],
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Model Context Protocol server",
         "operatingSystem": "macOS, Linux, Windows",
-        "softwareVersion": "0.4.1",
+        "softwareVersion": "0.7.32",
+        "dateModified": "2026-12-26",
+        "inLanguage": "en",
         "description": "An open-source personal LINE MCP server that lets Claude Desktop, Cowork, Claude Code, and other local AI agents read, reply to, send images to, and search a user's existing LINE conversations.",
         "url": "https://rikaidev.github.io/yomi/",
         "downloadUrl": "https://github.com/RikaiDev/yomi/releases/latest",
@@ -53,20 +61,94 @@
         "releaseNotes": "https://github.com/RikaiDev/yomi/releases/latest",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
-        "featureList": ["Read unread LINE messages", "Reply and send encrypted images", "Search messages locally", "Surface what needs your attention across conversations", "Decrypt LINE Letter Sealing on device", "Install as a Claude Desktop MCPB extension"],
-        "author": { "@type": "Organization", "name": "RikaiDev", "url": "https://github.com/RikaiDev" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        "featureList": [
+          "Read unread LINE messages",
+          "Reply and send encrypted images",
+          "Search messages locally",
+          "Surface what needs your attention across conversations",
+          "Decrypt LINE Letter Sealing on device",
+          "Install as a Claude Desktop MCPB extension"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://github.com/RikaiDev"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
       {
         "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/#faq",
+        "inLanguage": "en",
         "mainEntity": [
-          { "@type": "Question", "name": "What is a LINE MCP server?", "acceptedAnswer": { "@type": "Answer", "text": "A LINE MCP server connects an MCP-compatible AI agent to LINE capabilities. Yomi is designed for an existing personal LINE account and conversations; LINE's official Bot MCP server is designed for LINE Official Accounts through the Messaging API." } },
-          { "@type": "Question", "name": "Is Yomi free and open source?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Yomi is MIT-licensed and available on GitHub. It's free to use." } },
-          { "@type": "Question", "name": "Do I need a bot account or LINE's official API?", "acceptedAnswer": { "@type": "Answer", "text": "No. yomi logs in as a secondary device on your own account and speaks LINE's protocol directly — no bot account, no official API, no webhook." } },
-          { "@type": "Question", "name": "Where does Yomi process my LINE data?", "acceptedAnswer": { "@type": "Answer", "text": "Yomi decrypts messages and media and builds its search index locally. It communicates with LINE to access your account. On first semantic search it downloads an embedding model from Hugging Face, but no LINE message content is sent there." } },
-          { "@type": "Question", "name": "Which AI agents work with Yomi?", "acceptedAnswer": { "@type": "Answer", "text": "Yomi works with Claude Desktop, Claude Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers." } },
-          { "@type": "Question", "name": "How do I install Yomi?", "acceptedAnswer": { "@type": "Answer", "text": "For Claude Desktop, download the latest MCPB file for macOS, Windows, or Linux and install it as a Desktop Extension. No separate Node.js or Bun installation is required. Claude Code users can add Yomi from npm with npx." } },
-          { "@type": "Question", "name": "Can Yomi read my complete LINE history?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. LINE may not provide a secondary device with older one-to-one history or superseded group encryption keys. Yomi reports missing decryption material instead of inventing content." } }
+          {
+            "@type": "Question",
+            "name": "What is a LINE MCP server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A LINE MCP server connects an MCP-compatible AI agent to LINE. Yomi connects Claude and other local AI agents to your own personal LINE account and existing conversations. LINE's official Bot MCP server is for LINE Official Accounts through the Messaging API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Yomi free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Yomi is MIT-licensed and on GitHub — clone it, read it, run it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a bot account or LINE's official API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yomi logs in as a secondary device on your own account and speaks the protocol directly — no bot account, no official API, no webhook."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does Yomi process my LINE data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Messages and media are decrypted locally, and the search index stays on your device. Yomi communicates with LINE to access your account. The first semantic search downloads an embedding model from Hugging Face, but sends no LINE content there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI agents work with Yomi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yomi works with Claude Desktop, Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install Yomi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For Claude Desktop, download the latest .mcpb file for your operating system and open it with Claude Desktop. No separate Node.js or Bun install is required. Claude Code users can add the npm package with npx."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Yomi read my complete LINE history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not always. LINE may not give a secondary device older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing-decryption error instead of inventing content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this official, and is it allowed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unofficial. Yomi isn't affiliated with LINE. Using it may be against LINE's Terms of Service and carries a risk of rate-limiting or suspension. It's for reading your own account, at your own risk."
+            }
+          }
         ]
       }
     ]
@@ -127,12 +209,12 @@
           <span class="w-[7px] h-[7px] rounded-full bg-accent pulse"></span><span data-t lang="en">Personal LINE · local-first</span><span data-t lang="zh">個人 LINE · 本機優先</span>
         </div>
         <h1 class="yomi-hero__title yomi-hero__title--en font-serif font-semibold" data-t lang="en">Your LINE,<br>readable by AI.</h1>
-        <h1 class="yomi-hero__title yomi-hero__title--zh font-semibold" data-t lang="zh">讓 AI 讀懂<br>你的 LINE</h1>
+        <p class="yomi-hero__title yomi-hero__title--zh font-semibold" data-t lang="zh">讓 AI 讀懂<br>你的 LINE</p>
         <p class="yomi-hero__lede font-sans font-light text-inksoft" data-t lang="en">Give Claude and local AI agents access to your personal LINE chats — read, reply, send images, and search. <b class="font-medium text-accent">E2EE stays on your device.</b></p>
         <p class="yomi-hero__lede font-sans font-light text-inksoft" data-t lang="zh">讓 Claude 與本機 AI agent 讀取、回覆、傳圖和搜尋你的個人 LINE；<b class="font-medium text-accent">訊息與 E2EE 解密都留在裝置上。</b></p>
 
         <div class="yomi-hero__version flex items-stretch rounded-[8px] overflow-hidden border border-line bg-card max-w-[520px]">
-          <span class="font-mono text-[12px] text-sub2 px-3 py-3 border-r border-line select-none">v<span data-yomi-version>0.4.1</span></span>
+          <span class="font-mono text-[12px] text-sub2 px-3 py-3 border-r border-line select-none">v<span data-yomi-version>0.7.32</span></span>
           <span class="flex-1 font-mono text-[13px] text-accent px-4 py-3" data-t lang="en">One file. Open it. Done.</span><span class="flex-1 font-mono text-[13px] text-accent px-4 py-3" data-t lang="zh">一個檔案，開啟即安裝。</span>
         </div>
         <div class="flex gap-3 flex-wrap">
@@ -155,7 +237,7 @@
           <span class="yomi-console__key">01</span> Download the file for your operating system<br>
           <span class="yomi-console__key">02</span> Open it with Claude Desktop<br>
           <span class="yomi-console__key">03</span> Review permissions, then select Install<br>
-          <span class="yomi-console__success">✓</span> 41 Yomi tools available to Claude<br><br>
+          <span class="yomi-console__success">✓</span> 52 Yomi tools available to Claude<br><br>
           <span class="yomi-console__muted">you ›</span> summarize my unread LINE messages<br>
           <span class="text-accent">yomi ›</span> get_unread_digest()<br>
           <span class="yomi-console__muted">// read locally · does not mark messages read</span><br>
@@ -166,7 +248,7 @@
           <span class="yomi-console__key">01</span> 下載適合你作業系統的檔案<br>
           <span class="yomi-console__key">02</span> 用 Claude Desktop 開啟<br>
           <span class="yomi-console__key">03</span> 確認權限後選擇安裝<br>
-          <span class="yomi-console__success">✓</span> Claude 可使用 41 個 Yomi 工具<br><br>
+          <span class="yomi-console__success">✓</span> Claude 可使用 52 個 Yomi 工具<br><br>
           <span class="yomi-console__muted">你 ›</span> 整理我的 LINE 未讀訊息<br>
           <span class="text-accent">yomi ›</span> get_unread_digest()<br>
           <span class="yomi-console__muted">// 本機讀取 · 不會標示已讀</span><br>
@@ -190,7 +272,7 @@
   <!-- ===== install ===== -->
   <section id="install" class="border-b border-line bg-paper2">
     <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-20 md:py-[104px]">
-      <div class="font-mono text-[12px] tracking-[0.28em] uppercase text-sub mb-6" data-reveal>[ install · v<span data-yomi-version>0.4.1</span> ]</div>
+      <div class="font-mono text-[12px] tracking-[0.28em] uppercase text-sub mb-6" data-reveal>[ install · v<span data-yomi-version>0.7.32</span> ]</div>
       <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[820px] mb-4" data-reveal data-t lang="en">No terminal. No Node. One local extension.</h2>
       <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.3] max-w-[820px] mb-4" data-reveal data-t lang="zh">不用終端機、不用 Node，一個本機擴充套件。</h2>
       <p class="font-sans font-light text-[16px] leading-[1.9] text-sub max-w-[760px] mb-12" data-reveal data-t lang="en">Choose your operating system, download the <code>.mcpb</code> file, and open it with Claude Desktop. Review the permissions and select Install. Claude Desktop provides the runtime.</p>
@@ -215,7 +297,7 @@
           <span class="yomi-cli__prompt" aria-hidden="true">$</span>
           <code>claude mcp add yomi -- npx @rikaidev/yomi</code>
         </div>
-        <p class="yomi-cli__note" data-t lang="en">Requires Node.js 24+ · Bun is not required</p><p class="yomi-cli__note" data-t lang="zh">需要 Node.js 24+ · 不需要 Bun</p>
+        <p class="yomi-cli__note" data-t lang="en">Requires Node.js 22.13+ (not 23.0–23.3) · Bun is not required</p><p class="yomi-cli__note" data-t lang="zh">需要 Node.js 22.13+（不含 23.0–23.3）· 不需要 Bun</p>
       </div>
     </div>
   </section>
@@ -343,50 +425,57 @@
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
           <div class="font-mono text-[13px] text-accent">01</div>
           <div>
-            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Is yomi free and open source?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">yomi 是免費且開源的嗎？</h3>
-            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Yes. yomi is MIT-licensed and on GitHub — clone it, read it, run it.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">是的。yomi 採 MIT 授權、放在 GitHub——clone、閱讀、執行都可以。</p>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">What is a LINE MCP server?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">什麼是 LINE MCP server？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">A LINE MCP server connects an MCP-compatible AI agent to LINE. Yomi connects Claude and other local AI agents to your own personal LINE account and existing conversations. LINE's official Bot MCP server is for LINE Official Accounts through the Messaging API.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">LINE MCP server 讓支援 MCP 的 AI agent 連接 LINE。Yomi 把你個人的現有 LINE 帳號與對話接給 Claude 及其他本機 AI agent。LINE 官方的 Bot MCP server 則是供 LINE 官方帳號透過 Messaging API 使用。</p>
           </div>
         </div>
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
           <div class="font-mono text-[13px] text-accent">02</div>
           <div>
-            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Do I need a bot account or LINE's official API?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">需要 bot 帳號或 LINE 官方 API 嗎？</h3>
-            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">No. yomi logs in as a secondary device on your own account and speaks the protocol directly — no bot, no official API, no webhook.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">不用。yomi 以次要裝置登入你自己的帳號、直接講協定——不用 bot、官方 API 或 webhook。</p>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Is Yomi free and open source?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 是免費且開源的嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Yes. Yomi is MIT-licensed and on GitHub — clone it, read it, run it.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">是的。Yomi 採 MIT 授權、放在 GitHub——clone、閱讀、執行都可以。</p>
           </div>
         </div>
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
           <div class="font-mono text-[13px] text-accent">03</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Do I need a bot account or LINE's official API?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">需要 bot 帳號或 LINE 官方 API 嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">No. Yomi logs in as a secondary device on your own account and speaks the protocol directly — no bot account, no official API, no webhook.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">不用。Yomi 以次要裝置登入你自己的帳號、直接講協定——不用 bot 帳號、官方 API 或 webhook。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">04</div>
           <div>
             <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Where does Yomi process my LINE data?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 在哪裡處理我的 LINE 資料？</h3>
             <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Messages and media are decrypted locally, and the search index stays on your device. Yomi communicates with LINE to access your account. The first semantic search downloads an embedding model from Hugging Face, but sends no LINE content there.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">訊息與媒體在本機解密，搜尋索引也留在裝置上。Yomi 仍會與 LINE 通訊以存取你的帳號；第一次語意搜尋會從 Hugging Face 下載 embedding 模型，但不會傳送 LINE 內容過去。</p>
           </div>
         </div>
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
-          <div class="font-mono text-[13px] text-accent">04</div>
-          <div>
-            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Which agents work with yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">哪些 agent 可以用 yomi？</h3>
-            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Claude Desktop, Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Claude Desktop、透過桌面 App 使用的 Cowork、Claude Code，以及其他支援 stdio MCP server 的本機 client。</p>
-          </div>
-        </div>
-        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
           <div class="font-mono text-[13px] text-accent">05</div>
           <div>
-            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">How do I install Yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">如何安裝 Yomi？</h3>
-            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">For Claude Desktop, download the latest <code>.mcpb</code> for your operating system and open it with Desktop. No separate Node.js or Bun install is required. Claude Code users can add the npm package with <code>npx</code>.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Claude Desktop 使用者只要下載作業系統對應的最新版 <code>.mcpb</code> 並用 Desktop 開啟，不必另裝 Node.js 或 Bun。Claude Code 使用者可透過 <code>npx</code> 加入 npm 套件。</p>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Which AI agents work with Yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">哪些 AI agent 可以用 Yomi？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Yomi works with Claude Desktop, Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Yomi 支援 Claude Desktop、透過桌面 App 使用的 Cowork、Claude Code，以及其他支援 stdio MCP server 的本機 client。</p>
           </div>
         </div>
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
           <div class="font-mono text-[13px] text-accent">06</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">How do I install Yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">如何安裝 Yomi？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">For Claude Desktop, download the latest <code>.mcpb</code> file for your operating system and open it with Claude Desktop. No separate Node.js or Bun install is required. Claude Code users can add the npm package with <code>npx</code>.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Claude Desktop 使用者只要下載作業系統對應的最新版 <code>.mcpb</code> 並用 Claude Desktop 開啟，不必另裝 Node.js 或 Bun。Claude Code 使用者可透過 <code>npx</code> 加入 npm 套件。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">07</div>
           <div>
             <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Can Yomi read my complete LINE history?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 能讀取完整 LINE 歷史嗎？</h3>
             <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Not always. LINE may not give a secondary device older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing-decryption error instead of inventing content.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">不一定。LINE 可能不會把較舊的一對一歷史或已輪替的群組加密金鑰交給次要裝置。Yomi 會明確回報缺少解密材料，不會捏造內容。</p>
           </div>
         </div>
         <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-b border-line" data-reveal>
-          <div class="font-mono text-[13px] text-accent">07</div>
+          <div class="font-mono text-[13px] text-accent">08</div>
           <div>
             <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Is this official, and is it allowed?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">這是官方的嗎？可以用嗎？</h3>
-            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Unofficial. yomi isn't affiliated with LINE. Using it may be against LINE's Terms of Service and carries a risk of rate-limiting or suspension. It's for reading your own account, at your own risk.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">非官方。yomi 與 LINE 無關聯。使用它可能違反 LINE 服務條款，並有被限流或停權的風險。它是用來讀你自己的帳號，請自行承擔風險。</p>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Unofficial. Yomi isn't affiliated with LINE. Using it may be against LINE's Terms of Service and carries a risk of rate-limiting or suspension. It's for reading your own account, at your own risk.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">非官方。Yomi 與 LINE 無關聯。使用它可能違反 LINE 服務條款，並有被限流或停權的風險。它是用來讀你自己的帳號，請自行承擔風險。</p>
           </div>
         </div>
       </div>
@@ -401,7 +490,7 @@
       <h2 class="font-serif font-semibold text-[clamp(36px,6.5vw,80px)] leading-[1.08] mb-8" data-t lang="zh">讓你的 agent，<br>替你讀一次。</h2>
       <div class="max-w-[520px] mx-auto">
         <div class="yomi-cta__command flex items-stretch rounded-[8px] overflow-hidden mb-5">
-          <span class="yomi-cta__version font-mono text-[12px] px-3 py-3 border-r select-none">v<span data-yomi-version>0.4.1</span></span>
+          <span class="yomi-cta__version font-mono text-[12px] px-3 py-3 border-r select-none">v<span data-yomi-version>0.7.32</span></span>
           <span class="flex-1 font-mono text-[13px] px-4 py-3 text-left">Download · open · install</span>
         </div>
         <div class="flex gap-3 justify-center flex-wrap">

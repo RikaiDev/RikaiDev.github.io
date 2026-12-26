@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'yomi/**'
+      - 'sitemap.xml'
       - 'assets/site.css'
       - 'assets/locale-router.js'
       - 'assets/theme-init.js'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - 'yomi/**'
+      - 'sitemap.xml'
       - 'assets/site.css'
       - 'assets/locale-router.js'
       - 'assets/theme-init.js'
