@@ -78,7 +78,6 @@ function schemaForLocale(source, englishSchema) {
         url: zhCanonical,
         downloadUrl: englishSoftware.downloadUrl,
         installUrl: englishSoftware.installUrl,
-        codeRepository: englishSoftware.codeRepository,
         releaseNotes: englishSoftware.releaseNotes,
         license: englishSoftware.license,
         isAccessibleForFree: englishSoftware.isAccessibleForFree,

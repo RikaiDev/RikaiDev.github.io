@@ -223,6 +223,9 @@ for (const page of pages) {
           if (typeof software.softwareRequirements !== 'string' || software.softwareRequirements.length < 10) {
             errors.push(page.file + ': schema softwareRequirements is missing');
           }
+          if ('codeRepository' in software) {
+            errors.push(page.file + ': SoftwareApplication must not use codeRepository (use sameAs)');
+          }
           if (!organization) {
             errors.push(page.file + ': Organization schema is missing');
           } else {
@@ -352,6 +355,9 @@ for (const sharedFile of ['index.html', 'brand/index.html']) {
   if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(shared)) errors.push(sharedFile + ': third-party font hosts are not allowed');
   if (!shared.includes('/assets/fonts.css')) errors.push(sharedFile + ': self-hosted font stylesheet missing');
   if (!shared.includes('/assets/fonts/fraunces.woff2')) errors.push(sharedFile + ': Fraunces preload missing');
+  if (sharedFile === 'index.html' && shared.includes('"codeRepository"')) {
+    errors.push(sharedFile + ': SoftwareApplication must not use codeRepository (use sameAs)');
+  }
 }
 
 if (errors.length) {
