@@ -60,7 +60,7 @@
   </script>
   <!-- YOMI_PREPAINT:END -->
   <title>Yomi 更新紀錄 — LINE MCP Server 版本歷史</title>
-  <meta name="description" content="Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.32 回溯至 v0.7.27，包含功能、修正、效能與重構。">
+  <meta name="description" content="Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.34 回溯至 v0.7.27，包含功能、修正、效能與重構。">
   <meta name="keywords" content="Yomi 更新紀錄, Yomi releases, LINE MCP server 更新, @rikaidev/yomi 版本">
   <meta name="author" content="RikaiDev">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -76,7 +76,7 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:site_name" content="RikaiDev">
   <meta property="og:title" content="Yomi 更新紀錄 — 版本歷史">
-  <meta property="og:description" content="個人 LINE MCP server 從 v0.7.32 回溯至 v0.7.27 的版本歷史。">
+  <meta property="og:description" content="個人 LINE MCP server 從 v0.7.34 回溯至 v0.7.27 的版本歷史。">
   <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/changelog/">
   <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
   <meta property="og:image:width" content="1200">
@@ -95,7 +95,7 @@
         "@type": "TechArticle",
         "@id": "https://rikaidev.github.io/yomi/zh-tw/changelog/#article",
         "headline": "Yomi 更新紀錄 — LINE MCP Server 版本歷史",
-        "description": "Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.32 回溯至 v0.7.27，包含功能、修正、效能與重構。",
+        "description": "Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.34 回溯至 v0.7.27，包含功能、修正、效能與重構。",
         "inLanguage": "zh-Hant-TW",
         "datePublished": "2026-12-26",
         "dateModified": "2026-12-26",
@@ -176,13 +176,31 @@
         <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">Yomi 的版本更新</h1>
         <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">每次發佈同步提供 npm 套件、GitHub release 與 Claude Desktop 套件。本頁整理近期版本說明，最新版本請見 GitHub。</p>
         <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
-          <strong class="text-ink">最新版本：</strong> v0.7.32（2026-12-26）：依同步修訂版快取 box、square 與聯絡人查詢，並收緊 hooks 檢查。
+          <strong class="text-ink">最新版本：</strong> v0.7.34（2026-12-26）：以正確的 RikaiDev 命名空間在官方 MCP Registry 發佈 manifest。
         </div>
       </section>
 
       <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
           <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">近期版本</h2>
           <ol class="changelog">
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.34</span> <time datetime="2026-12-26">2026-12-26</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.34">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.33...v0.7.34">比較變更</a></div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>mcp：MCP Registry 名稱改用正確的 RikaiDev 組織命名空間（cab12d3）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.33</span> <time datetime="2026-12-26">2026-12-26</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.33">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.32...v0.7.33">比較變更</a></div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">功能</p>
+              <ul><li>mcp：新增 MCP Registry server manifest 與指南連結（61380c3）</li></ul>
+            </div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">重構</p>
+              <ul><li>ci：透過 OIDC 將 server manifest 發佈到官方 MCP Registry（c6dc9c5）</li></ul>
+            </div>
+          </li>
           <li class="changelog__entry">
             <div class="changelog__meta"><span class="changelog__version">v0.7.32</span> <time datetime="2026-12-26">2026-12-26</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.32">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.31...v0.7.32">比較變更</a></div>
             <div class="changelog__group">
@@ -246,7 +264,7 @@
 
       <section id="install" class="guide-cta yomi-cta">
         <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
-          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.34</span> · OPEN SOURCE</p>
           <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把你的個人 LINE 接上 AI agent</h2>
           <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可執行 npm 套件。</p>
           <div class="flex gap-3 justify-center flex-wrap">

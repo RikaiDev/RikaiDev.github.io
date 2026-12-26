@@ -1,5 +1,5 @@
 export const SITE = 'https://rikaidev.github.io';
-export const VERSION = '0.7.32';
+export const VERSION = '0.7.34';
 export const DATE = '2026-12-26';
 
 const RELEASE = (version) => 'https://github.com/RikaiDev/yomi/releases/tag/v' + version;
@@ -207,6 +207,31 @@ function changelogEntries(lang) {
   const t = (en, zh) => (lang === 'zh' ? zh : en);
   const group = (key, items) => ({ label: CHANGELOG_GROUPS[key][lang], items });
   return [
+    {
+      version: '0.7.34',
+      date: '2026-12-26',
+      releaseUrl: RELEASE('0.7.34'),
+      compareUrl: COMPARE('0.7.33', '0.7.34'),
+      releaseLabel: t('Release', '版本發佈'),
+      compareLabel: t('Compare', '比較變更'),
+      summary: null,
+      groups: [
+        group('fixes', [t('mcp: use the exact RikaiDev org namespace for the MCP Registry name (cab12d3)', 'mcp：MCP Registry 名稱改用正確的 RikaiDev 組織命名空間（cab12d3）')]),
+      ],
+    },
+    {
+      version: '0.7.33',
+      date: '2026-12-26',
+      releaseUrl: RELEASE('0.7.33'),
+      compareUrl: COMPARE('0.7.32', '0.7.33'),
+      releaseLabel: t('Release', '版本發佈'),
+      compareLabel: t('Compare', '比較變更'),
+      summary: null,
+      groups: [
+        group('features', [t('mcp: add the MCP Registry server manifest and guide links (61380c3)', 'mcp：新增 MCP Registry server manifest 與指南連結（61380c3）')]),
+        group('refactoring', [t('ci: publish the server manifest to the official MCP Registry via OIDC (c6dc9c5)', 'ci：透過 OIDC 將 server manifest 發佈到官方 MCP Registry（c6dc9c5）')]),
+      ],
+    },
     {
       version: '0.7.32',
       date: '2026-12-26',
@@ -926,10 +951,10 @@ export const CLUSTERS = [
     locales: {
       en: {
         title: 'Yomi Changelog — Release History for the LINE MCP Server',
-        description: 'Release notes for Yomi, the personal LINE MCP server: version history from v0.7.32 back to v0.7.27, with features, fixes, performance work, and refactors.',
+        description: 'Release notes for Yomi, the personal LINE MCP server: version history from v0.7.34 back to v0.7.27, with features, fixes, performance work, and refactors.',
         keywords: 'Yomi changelog, Yomi releases, LINE MCP server updates, @rikaidev/yomi versions',
         ogTitle: 'Yomi changelog — release history',
-        ogDescription: 'Version history from v0.7.32 back to v0.7.27 for the personal LINE MCP server.',
+        ogDescription: 'Version history from v0.7.34 back to v0.7.27 for the personal LINE MCP server.',
         ogImageAlt: 'Yomi changelog',
         twitterTitle: 'Yomi changelog — release history',
         twitterDescription: 'Recent Yomi releases, fixes, and performance work.',
@@ -942,7 +967,7 @@ export const CLUSTERS = [
           h1: 'What changed in Yomi',
           lead: 'Every release ships as an npm package and GitHub release with Claude Desktop bundles. This page lists the recent release notes; the latest version is always on GitHub.',
           answerLabel: 'Latest release:',
-          answerText: 'v0.7.32 on 2026-12-26: cache box, square, and contact lookups by sync revision, and tighten the hooks guard.',
+          answerText: 'v0.7.34 on 2026-12-26: publish the manifest to the official MCP Registry under the exact RikaiDev namespace.',
         },
         sections: [
           {
@@ -956,10 +981,10 @@ export const CLUSTERS = [
       },
       zh: {
         title: 'Yomi 更新紀錄 — LINE MCP Server 版本歷史',
-        description: 'Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.32 回溯至 v0.7.27，包含功能、修正、效能與重構。',
+        description: 'Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.34 回溯至 v0.7.27，包含功能、修正、效能與重構。',
         keywords: 'Yomi 更新紀錄, Yomi releases, LINE MCP server 更新, @rikaidev/yomi 版本',
         ogTitle: 'Yomi 更新紀錄 — 版本歷史',
-        ogDescription: '個人 LINE MCP server 從 v0.7.32 回溯至 v0.7.27 的版本歷史。',
+        ogDescription: '個人 LINE MCP server 從 v0.7.34 回溯至 v0.7.27 的版本歷史。',
         ogImageAlt: 'Yomi 更新紀錄',
         twitterTitle: 'Yomi 更新紀錄 — 版本歷史',
         twitterDescription: 'Yomi 近期版本、修正與效能工作。',
@@ -972,7 +997,7 @@ export const CLUSTERS = [
           h1: 'Yomi 的版本更新',
           lead: '每次發佈同步提供 npm 套件、GitHub release 與 Claude Desktop 套件。本頁整理近期版本說明，最新版本請見 GitHub。',
           answerLabel: '最新版本：',
-          answerText: 'v0.7.32（2026-12-26）：依同步修訂版快取 box、square 與聯絡人查詢，並收緊 hooks 檢查。',
+          answerText: 'v0.7.34（2026-12-26）：以正確的 RikaiDev 命名空間在官方 MCP Registry 發佈 manifest。',
         },
         sections: [
           {
