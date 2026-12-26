@@ -142,6 +142,11 @@ for (const page of pages) {
   }
   const headHtml = source.match(/<head>([\s\S]*?)<\/head>/)?.[1] || '';
   if (/<script[^>]+src=/.test(headHtml)) errors.push(page.file + ': head must not contain blocking external scripts');
+  const prepaintPos = source.indexOf('<!-- YOMI_PREPAINT:START -->');
+  const preloadPos = source.indexOf('<link rel="preload" href="/assets/fonts/');
+  if (!(prepaintPos > -1 && preloadPos > -1 && prepaintPos < preloadPos)) {
+    errors.push(page.file + ': prepaint bootstrap must run before font preloads');
+  }
   if (/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(source)) errors.push(page.file + ': third-party font hosts are not allowed');
   requireText(source, '/assets/fonts.css', page.file, 'self-hosted font stylesheet missing');
   requireText(source, '<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>', page.file, 'Fraunces preload missing');

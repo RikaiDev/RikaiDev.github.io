@@ -3,6 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
   <title>Yomi Changelog — Release History for the LINE MCP Server</title>
   <meta name="description" content="Release notes for Yomi, the personal LINE MCP server: version history from v0.7.32 back to v0.7.27, with features, fixes, performance work, and refactors.">
   <meta name="keywords" content="Yomi changelog, Yomi releases, LINE MCP server updates, @rikaidev/yomi versions">
@@ -81,62 +137,6 @@
   <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
   <link rel="stylesheet" href="/assets/app.css">
   <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
-  <!-- YOMI_PREPAINT:START -->
-  <script>
-/* Route first-time visitors to the best Yomi locale and remember manual choice. */
-(function () {
-  var root = document.documentElement;
-  var storageKey = 'rk-locale';
-
-  function getPreference() {
-    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
-  }
-
-  function setPreference(locale) {
-    try { localStorage.setItem(storageKey, locale); } catch (_) {}
-  }
-
-  var preferred = getPreference();
-  var languages = navigator.languages || [navigator.language || ''];
-  var browserPrefersChinese = languages.some(function (language) {
-    return /^zh(?:-|$)/i.test(language);
-  });
-
-  if (
-    root.hasAttribute('data-locale-autodetect') &&
-    root.dataset.localeAlternate &&
-    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
-  ) {
-    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
-    return;
-  }
-
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('[data-locale-target]');
-    if (link) setPreference(link.dataset.localeTarget);
-  });
-
-  window.rkSetLocalePreference = setPreference;
-})();
-  </script>
-  <script>
-/* Apply persisted display preferences before first paint. */
-(function () {
-  try {
-    var root = document.documentElement;
-    var storedTheme = localStorage.getItem('rk-theme');
-    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
-      root.setAttribute('data-theme', 'sumi');
-    }
-    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
-      root.setAttribute('data-lang', 'zh');
-      root.setAttribute('lang', 'zh-Hant');
-    }
-  } catch (_) {}
-})();
-  </script>
-  <!-- YOMI_PREPAINT:END -->
 </head>
 <body class="guide-page bg-paper text-ink font-sans">
   <div class="grain"></div>

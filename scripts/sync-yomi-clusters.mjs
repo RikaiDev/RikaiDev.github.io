@@ -111,6 +111,8 @@ ${htmlLangAttr}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- YOMI_PREPAINT:START -->
+  <!-- YOMI_PREPAINT:END -->
   <title>${loc.title}</title>
   <meta name="description" content="${loc.description}">
   <meta name="keywords" content="${loc.keywords}">
@@ -143,8 +145,6 @@ ${jsonLd(graph)}
   <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
   <link rel="stylesheet" href="/assets/app.css">
   <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
-  <!-- YOMI_PREPAINT:START -->
-  <!-- YOMI_PREPAINT:END -->
 </head>`;
 }
 
