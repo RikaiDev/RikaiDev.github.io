@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" data-page-language-mode="route" data-locale="en" data-locale-autodetect data-locale-alternate="/yomi/zh-tw/install/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Yomi — LINE MCP Server for Claude Desktop and Claude Code</title>
+  <meta name="description" content="Install the open-source Yomi LINE MCP server: one-click .mcpb for Claude Desktop, npx for Claude Code and other MCP clients, then sign in to your own LINE account.">
+  <meta name="keywords" content="install Yomi, LINE MCP server install, Claude Desktop MCP, Claude Code MCP, npx @rikaidev/yomi, .mcpb">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/install/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/install/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/install/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/install/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Install Yomi — personal LINE MCP server">
+  <meta property="og:description" content="Install the .mcpb bundle in Claude Desktop, or run npx for Claude Code and other local MCP clients.">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/install/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Install Yomi — personal LINE MCP server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Yomi — personal LINE MCP server">
+  <meta name="twitter:description" content="Claude Desktop bundle, npx for Claude Code, then sign in to your own LINE account.">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="Install Yomi — personal LINE MCP server">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/install/#article",
+        "headline": "Install Yomi — LINE MCP Server for Claude Desktop and Claude Code",
+        "description": "Install the open-source Yomi LINE MCP server: one-click .mcpb for Claude Desktop, npx for Claude Code and other MCP clients, then sign in to your own LINE account.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/install/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Install",
+            "item": "https://rikaidev.github.io/yomi/install/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/install/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the Claude Desktop bundle require Node.js?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Claude Desktop includes its own Node runtime for the .mcpb bundle. The npm path (npx @rikaidev/yomi) requires Node.js v22.13 or newer, except v23.0–v23.3."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms have a one-click bundle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The latest release publishes yomi-darwin-arm64.mcpb for macOS Apple Silicon, yomi-win32-x64.mcpb for Windows, and yomi-linux-x64.mcpb for Linux x64. Other platforms can use the npm path."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I log in to LINE with Yomi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Call login with method email or qr and identity secondary. On your phone, enable Settings → Account → Allow login on other devices first. Call login_complete to finish the flow; the email form never accepts your password as a tool argument."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Yomi free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Yomi is MIT-licensed open source on GitHub and free to install from npm."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Yomi with Claude Code, Cursor, or Codex?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Any local client that runs stdio MCP servers can start npx @rikaidev/yomi. The README includes copy-ready snippets for Claude Code, Cursor, VS Code, opencode, Codex, Cline, Windsurf, Amp, Goose, and Grok."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://rikaidev.github.io/yomi/install/#howto",
+        "name": "Install the personal LINE MCP server",
+        "description": "Install Yomi — LINE MCP Server for Claude Desktop and Claude Code",
+        "inLanguage": "en",
+        "totalTime": "PT5M",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Install the .mcpb bundle",
+            "text": "Download the bundle for your machine from the latest GitHub release: yomi-darwin-arm64.mcpb for macOS Apple Silicon, yomi-win32-x64.mcpb for Windows, or yomi-linux-x64.mcpb for Linux x64. Open Claude Desktop, go to Settings → Extensions, drag the file in, review permissions, and click Install.",
+            "url": "https://rikaidev.github.io/yomi/install/#setup"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Add the npm package",
+            "text": "Run claude mcp add yomi -- npx @rikaidev/yomi and start a new session. Inside a clone of the repository, use @rikaidev/yomi@latest.",
+            "url": "https://rikaidev.github.io/yomi/install/#setup"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Use the standard MCP config",
+            "text": "Add a stdio server named yomi with command npx and args [\"@rikaidev/yomi\"] to your client MCP configuration.",
+            "url": "https://rikaidev.github.io/yomi/install/#setup"
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Check the runtime and sign in",
+            "text": "Call get_scope_policy from your client to confirm the local database can open without logging in to LINE, then call login with method email (recommended) or qr. On your phone, enable Settings → Account → Allow login on other devices first.",
+            "url": "https://rikaidev.github.io/yomi/install/#setup"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="en">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi home">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="Primary navigation">
+      <span class="rk-controls" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/install/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="/yomi/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP guide</a>
+      <a href="/yomi/install/" class="hidden sm:inline hover:text-ink">Install</a>
+      <a href="/yomi/" class="rk-wide-nav hover:text-ink">Product home</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="Mobile navigation" data-menu-title="Yomi field guide" data-menu-note="PERSONAL LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="Display controls" data-theme-only></span>
+      <a href="/yomi/line-mcp/">LINE MCP guide</a>
+      <a href="/yomi/install/">Install</a>
+      <a href="/yomi/tools/">Tools</a>
+      <a href="/yomi/">Product home</a>
+      <a href="/yomi/zh-tw/install/" hreflang="zh-Hant-TW" data-locale-target="zh-Hant-TW">繁中</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="Breadcrumb">
+          <a href="/">RikaiDev</a> / <a href="/yomi/">Yomi</a> / Install
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">INSTALL · CLAUDE DESKTOP · CLAUDE CODE</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">Install the personal LINE MCP server</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Yomi runs on your own computer and connects Claude Desktop, Claude Code, or another MCP client to your personal LINE account. No bot account, no Messaging API, no browser automation.</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">The short answer:</strong> Use the one-click .mcpb bundle for Claude Desktop, or run npx @rikaidev/yomi from Claude Code and other local MCP clients. You need your own LINE account and a supported Node.js version for the npm path.
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">What you need</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi runs on your own computer. It needs a LINE account that you can approve from the LINE app on your phone, and a local MCP client that can start a stdio server.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">The Claude Desktop bundle includes its own runtime. The npm path needs Node.js v22.13 or newer, except v23.0–v23.3, because search uses Node built-in SQLite module.</p>
+          <ul class="guide-list font-sans text-[16px] leading-[2] text-sub mb-14">
+            <li>LINE account with Allow login on other devices enabled: Settings → Account → Allow login on other devices.</li>
+            <li>A local MCP client: Claude Desktop, Claude Code, Cursor, VS Code, Codex, or another stdio MCP client.</li>
+            <li>Node.js v22.13 or newer (except v23.0–v23.3) only when you install through npx.</li>
+          </ul>
+      </section>
+
+      <section id="setup" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-4">SETUP</p>
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Two ways to install</h2>
+          <div class="guide-steps grid md:grid-cols-2 gap-px bg-line border border-line mb-14">
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">01 · CLAUDE DESKTOP</p><h3 class="font-serif text-[21px] mb-3">Install the .mcpb bundle</h3><p class="text-sub leading-[1.8]">Download the bundle for your machine from the latest GitHub release: yomi-darwin-arm64.mcpb for macOS Apple Silicon, yomi-win32-x64.mcpb for Windows, or yomi-linux-x64.mcpb for Linux x64. Open Claude Desktop, go to Settings → Extensions, drag the file in, review permissions, and click Install.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">02 · CLAUDE CODE</p><h3 class="font-serif text-[21px] mb-3">Add the npm package</h3><p class="text-sub leading-[1.8]">Run claude mcp add yomi -- npx @rikaidev/yomi and start a new session. Inside a clone of the repository, use @rikaidev/yomi@latest.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">03 · OTHER CLIENTS</p><h3 class="font-serif text-[21px] mb-3">Use the standard MCP config</h3><p class="text-sub leading-[1.8]">Add a stdio server named yomi with command npx and args ["@rikaidev/yomi"] to your client MCP configuration.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">04 · VERIFY</p><h3 class="font-serif text-[21px] mb-3">Check the runtime and sign in</h3><p class="text-sub leading-[1.8]">Call get_scope_policy from your client to confirm the local database can open without logging in to LINE, then call login with method email (recommended) or qr. On your phone, enable Settings → Account → Allow login on other devices first.</p></div>
+          </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Manual config for Claude Desktop</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">If you prefer npx, add Yomi to claude_desktop_config.json under mcpServers with your absolute npx path, then restart Claude Desktop and confirm Yomi appears under Settings → Developer.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Claude Code users can run claude mcp add yomi -- npx @rikaidev/yomi and start a new session. If login works but search reports a missing node:sqlite module, put a supported Node version first in PATH for the server entry.</p>
+          <pre class="guide-code"><code>{
+  "mcpServers": {
+    "yomi": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": ["@rikaidev/yomi"]
+    }
+  }
+}</code></pre>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Verify, update, and sign out</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">To confirm the install, call get_scope_policy from your MCP client. It does not need a LINE login and proves the local database can open. Running npx @rikaidev/yomi status also reports the runtime state.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">To update, download the newest .mcpb bundle or let npx fetch the latest npm release. To revoke the session and clear stored credentials, call logout or run npx @rikaidev/yomi logout.</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Frequently asked questions</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>Does the Claude Desktop bundle require Node.js?</summary>
+            <p>No. Claude Desktop includes its own Node runtime for the .mcpb bundle. The npm path (npx @rikaidev/yomi) requires Node.js v22.13 or newer, except v23.0–v23.3.</p>
+          </details>
+          <details>
+            <summary>Which platforms have a one-click bundle?</summary>
+            <p>The latest release publishes yomi-darwin-arm64.mcpb for macOS Apple Silicon, yomi-win32-x64.mcpb for Windows, and yomi-linux-x64.mcpb for Linux x64. Other platforms can use the npm path.</p>
+          </details>
+          <details>
+            <summary>How do I log in to LINE with Yomi?</summary>
+            <p>Call login with method email or qr and identity secondary. On your phone, enable Settings → Account → Allow login on other devices first. Call login_complete to finish the flow; the email form never accepts your password as a tool argument.</p>
+          </details>
+          <details>
+            <summary>Is Yomi free?</summary>
+            <p>Yes. Yomi is MIT-licensed open source on GitHub and free to install from npm.</p>
+          </details>
+          <details>
+            <summary>Can I use Yomi with Claude Code, Cursor, or Codex?</summary>
+            <p>Yes. Any local client that runs stdio MCP servers can start npx @rikaidev/yomi. The README includes copy-ready snippets for Claude Code, Cursor, VS Code, opencode, Codex, Cline, Windsurf, Amp, Goose, and Grok.</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">Connect your personal LINE to an AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop can install the MCPB extension for your operating system. Claude Code and other local MCP clients can run the npm package.</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">Download latest release →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">Read your LINE — and the context around it.</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">Product home</a> · <a href="/yomi/zh-tw/install/" class="hover:text-accent" data-locale-target="zh-Hant-TW">繁中</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

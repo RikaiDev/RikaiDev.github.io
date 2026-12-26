@@ -1,0 +1,54 @@
+/* Self-hosted, glyph-subset fonts.
+   Subset with pyftsubset (woff2) to the characters used by the site's pages.
+   Pages download Fraunces plus one CJK sans: Zen Kaku Gothic New (en/ja) or
+   Noto Sans TC (zh). Mono falls back to the system stack. */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/fraunces.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/assets/fonts/zen-kaku-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Zen Kaku Gothic New';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url('/assets/fonts/zen-kaku-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans TC';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-sans-tc.woff2') format('woff2');
+}
+
+:root {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+:root[lang^='zh'],
+:root[data-lang='zh'] {
+  --font-sans: 'Noto Sans TC', system-ui, sans-serif;
+  --font-serif: 'Fraunces', 'Noto Sans TC', serif;
+  --font-mincho: 'Noto Sans TC', system-ui, sans-serif;
+}
+
+/* Match the fallback x-height to Zen Kaku (0.479) and Fraunces (0.482) so the
+   Latin/Japanese pages do not reflow while the self-hosted faces load. Chinese
+   pages opt out because Noto Sans TC has a noticeably taller x-height (0.543). */
+body { font-size-adjust: ex-height 0.48; }
+:root[lang^='zh'] body,
+:root[data-lang='zh'] body { font-size-adjust: none; }

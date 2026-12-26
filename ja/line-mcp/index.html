@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja" data-page-language-mode="route" data-locale="ja" data-locale-alternate="/yomi/line-mcp/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE MCP とは？個人 LINE を AI に接続するガイド | Yomi</title>
+  <meta name="description" content="LINE MCP サーバーの実用的ガイド。LINE 公式 Bot MCP、デスクトップ自動化、個人 LINE アカウントに対応する Yomi を比較し、ローカル E2EE 復号、検索、返信の仕組みを解説します。">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/ja/line-mcp/">
+  <link rel="alternate" hreflang="ja" href="https://rikaidev.github.io/ja/line-mcp/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/line-mcp/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/line-mcp/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/line-mcp/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="LINE MCP とは？個人 LINE と AI を接続するガイド">
+  <meta property="og:description" content="LINE 公式 Bot MCP、デスクトップ自動化、Yomi を比較して、個人 LINE に最適な接続方法を選びます。">
+  <meta property="og:url" content="https://rikaidev.github.io/ja/line-mcp/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LINE MCP とは？個人 LINE と AI を接続するガイド">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LINE MCP とは？個人 LINE を AI に接続するガイド">
+  <meta name="twitter:description" content="LINE MCP の3つの方法を比較：公式 Bot、デスクトップ自動化、Yomi。">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="LINE MCP とは？個人 LINE を AI に接続するガイド">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/ja/line-mcp/#article",
+        "headline": "LINE MCP とは？個人 LINE と AI を接続する完全ガイド",
+        "description": "LINE 公式 Bot MCP、デスクトップ自動化、Yomi 個人 LINE MCP サーバーを比較。",
+        "inLanguage": "ja",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/ja/line-mcp/",
+        "author": {"@type": "Organization", "name": "RikaiDev", "url": "https://rikaidev.github.io/"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "RikaiDev", "item": "https://rikaidev.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Yomi", "item": "https://rikaidev.github.io/yomi/"},
+          {"@type": "ListItem", "position": 3, "name": "LINE MCP ガイド", "item": "https://rikaidev.github.io/ja/line-mcp/"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/ja/line-mcp/#faq",
+        "inLanguage": "ja",
+        "mainEntity": [
+          {"@type": "Question", "name": "LINE MCP サーバーとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "LINE MCP サーバーは、Model Context Protocol に対応した AI エージェントを LINE の機能に接続します。LINE Official Account を操作するもの、デスクトップアプリを自動化するもの、Yomi のようにユーザー自身の個人アカウントに接続するものがあります。"}},
+          {"@type": "Question", "name": "LINE 公式 Bot MCP は個人のチャットを読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式 Bot MCP は LINE Official Account と Messaging API を中心に設計されています。既存の個人チャットを読むには別の接続方式が必要です。"}},
+          {"@type": "Question", "name": "Yomi に LINE Bot や Messaging API は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Yomi はユーザー自身の LINE アカウントにサブデバイスとしてログインし、LINE のプロトコルと Letter Sealing メッセージを直接扱います。Yomi は非公式プロジェクトなので、アカウントのリスクは自分で判断してください。"}},
+          {"@type": "Question", "name": "Yomi は LINE のメッセージをクラウドに送信しますか？", "acceptedAnswer": {"@type": "Answer", "text": "Yomi はメッセージとメディアをユーザーのデバイス上で復号し、検索インデックスもローカルに保持します。アカウントにアクセスするため LINE とは通信します。初回のセマンティック検索では埋め込みモデルをダウンロードしますが、LINE のメッセージ内容をモデル提供元に送信することはありません。"}}
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="guide" data-shell-locale="ja">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi ホーム">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="メインナビゲーション">
+      <span class="rk-controls" role="group" aria-label="表示設定" data-language-href="/yomi/line-mcp/" data-language-label="English" data-language-locale="en"></span>
+      <a href="#compare" class="hidden sm:inline hover:text-ink">比較</a>
+      <a href="#install" class="hidden sm:inline hover:text-ink">インストール</a>
+      <a href="/yomi/" class="rk-wide-nav hover:text-ink">製品ホーム</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="ナビゲーションメニューを開く" data-label-open="ナビゲーションメニューを開く" data-label-close="ナビゲーションメニューを閉じる"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="モバイルナビゲーション" data-menu-title="Yomi フィールドガイド" data-menu-note="PERSONAL LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="表示設定" data-theme-only></span>
+      <a href="#compare">比較</a>
+      <a href="#install">インストール</a>
+      <a href="/yomi/">製品ホーム</a>
+      <a href="/yomi/line-mcp/" hreflang="en" data-locale-target="en">English</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="パンくずリスト">
+          <a href="/">RikaiDev</a> / <a href="/yomi/">Yomi</a> / LINE MCP ガイド
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">LINE × Model Context Protocol</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">LINE MCP とは？<br>個人 LINE を AI に接続する</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">LINE MCP サーバーは Claude などの AI エージェントを LINE に接続します。重要なのはどの LINE に接続するかです。公式アカウント、デスクトップアプリ、あるいは普段使っている個人アカウントかによって答えが変わります。</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">結論：</strong> LINE Official Account を操作するなら公式 Bot MCP を選びます。既存の個人 LINE アカウントの会話をローカルの AI エージェントに読ませ、検索し、返信したいなら Yomi を選びます。
+        </div>
+      </section>
+
+      <section id="compare" class="border-y border-line bg-paper2">
+        <div class="guide-section guide-section--wide mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-20">
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-4">比較</p>
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-10">LINE と AI をつなぐ3つの方法</h2>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card">
+            <table class="guide-table w-full min-w-[760px] border-collapse text-left">
+              <thead class="font-mono text-[12px] tracking-[0.06em]">
+                <tr><th class="p-5 border-b border-line">方法</th><th class="p-5 border-b border-line">接続先</th><th class="p-5 border-b border-line">向いている用途</th><th class="p-5 border-b border-line">主な制限</th></tr>
+              </thead>
+              <tbody class="font-sans text-[14px] leading-[1.75] text-sub">
+                <tr><th class="p-5 border-b border-line text-ink">LINE 公式 Bot MCP</th><td class="p-5 border-b border-line">LINE Official Account</td><td class="p-5 border-b border-line">カスタマーサポート、通知、ブランド Bot、Messaging API のワークフロー</td><td class="p-5 border-b border-line">ユーザー自身の既存の個人チャットではない</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">LINE デスクトップ自動化</th><td class="p-5 border-b border-line">LINE デスクトップの画面</td><td class="p-5 border-b border-line">既存のデスクトップアプリを UI で操作</td><td class="p-5 border-b border-line">ウィンドウや画面の状態に依存し、実装ごとに品質が異なる</td></tr>
+                <tr><th class="p-5 text-ink">Yomi 個人 LINE MCP</th><td class="p-5">自分の個人 LINE アカウント</td><td class="p-5">既存のチャットの読み取り、返信、検索、ローカルでの E2EE 処理</td><td class="p-5">非公式。サブデバイスには古い履歴がすべて届かないことがある</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Yomi はどう個人 LINE に接続する？</h2>
+        <div class="guide-steps grid md:grid-cols-2 gap-px bg-line border border-line mb-14">
+          <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">01 · LOGIN</p><h3 class="font-serif text-[21px] mb-3">サブデバイスとしてログイン</h3><p class="text-sub leading-[1.8]">Yomi は自分の LINE アカウントにログインします。Bot アカウント、channel access token、webhook の作成は不要です。</p></div>
+          <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">02 · PROTOCOL</p><h3 class="font-serif text-[21px] mb-3">LINE のプロトコルを直接扱う</h3><p class="text-sub leading-[1.8]">画面のボタンを探すのではなく、ローカルの MCP サーバーが AI エージェントに明確なツールを提供します。</p></div>
+          <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">03 · E2EE</p><h3 class="font-serif text-[21px] mb-3">Letter Sealing をローカルで復号</h3><p class="text-sub leading-[1.8]">取得できる E2EE メッセージとメディアは自分のデバイス上で復号され、検索インデックスもローカルに残ります。</p></div>
+          <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">04 · MCP</p><h3 class="font-serif text-[21px] mb-3">Claude などのエージェントにツールを公開</h3><p class="text-sub leading-[1.8]">エージェントは未読チャットの要約、会話の検索、返信、メディア送信、対応待ちの会話の抽出ができます。</p></div>
+        </div>
+
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-6">Yomi が向いているケース</h2>
+        <ul class="guide-list font-sans text-[16px] leading-[2] text-sub mb-14">
+          <li>• Claude に自分の LINE アカウントの未読メッセージを整理してほしい。</li>
+          <li>• グループや1対1の過去のやり取りを横断検索したい。</li>
+          <li>• 返信、画像、メンション、明示的な既読処理を AI に支援してほしい。</li>
+          <li>• メッセージの復号、インデックス、セマンティック検索をローカルに保ちたい。</li>
+        </ul>
+
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-6">知っておくべき制限とリスク</h2>
+        <p class="font-sans text-[16px] leading-[1.95] text-sub mb-4">Yomi は独立した非公式のオープンソースプロジェクトであり、LINE との提携や承認はありません。追加のクライアントを使うことで LINE の利用規約に抵触する可能性があり、レート制限やアカウント停止のリスクがあります。</p>
+        <p class="font-sans text-[16px] leading-[1.95] text-sub">また LINE は、サブデバイスに対して古い1対1の履歴やローテーション済みのグループ暗号鍵を提供しないことがあります。Yomi は復号材料が不足していることを明示的に報告し、読めない内容を捏造しません。</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">よくある質問</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>LINE MCP サーバーとは何ですか？</summary>
+            <p>LINE MCP サーバーは、Model Context Protocol に対応した AI エージェントを LINE の機能に接続します。LINE Official Account を操作するもの、デスクトップアプリを自動化するもの、Yomi のようにユーザー自身の個人アカウントに接続するものがあります。</p>
+          </details>
+          <details>
+            <summary>LINE 公式 Bot MCP は個人のチャットを読めますか？</summary>
+            <p>公式 Bot MCP は LINE Official Account と Messaging API を中心に設計されています。既存の個人チャットを読むには別の接続方式が必要です。</p>
+          </details>
+          <details>
+            <summary>Yomi に LINE Bot や Messaging API は必要ですか？</summary>
+            <p>いいえ。Yomi はユーザー自身の LINE アカウントにサブデバイスとしてログインし、LINE のプロトコルと Letter Sealing メッセージを直接扱います。Yomi は非公式プロジェクトなので、アカウントのリスクは自分で判断してください。</p>
+          </details>
+          <details>
+            <summary>Yomi は LINE のメッセージをクラウドに送信しますか？</summary>
+            <p>Yomi はメッセージとメディアをユーザーのデバイス上で復号し、検索インデックスもローカルに保持します。アカウントにアクセスするため LINE とは通信します。初回のセマンティック検索では埋め込みモデルをダウンロードしますが、LINE のメッセージ内容をモデル提供元に送信することはありません。</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">個人 LINE を AI エージェントに接続する</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop ではお使いの OS 向けの MCPB 拡張をインストールできます。Claude Code やその他のローカル MCP クライアントでは npm パッケージを実行できます。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">最新リリースをダウンロード →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">GitHub で見る ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">LINE を読み、文脈まで理解する。</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">製品ホーム</a> · <a href="/yomi/line-mcp/" class="hover:text-accent" data-locale-target="en">English</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

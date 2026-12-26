@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-page-language-mode="route" data-locale="en" data-locale-autodetect data-locale-alternate="/yomi/zh-tw/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>LINE MCP Server for Personal Chats — Yomi by RikaiDev</title>
+  <meta name="description" content="Yomi is the open-source personal LINE MCP server for Claude and local AI agents. Read, reply, send images, and search existing LINE conversations with local E2EE decryption.">
+  <meta name="keywords" content="Yomi, 読み, LINE MCP server, Claude Desktop extension, Claude Cowork, Claude Code MCP, Model Context Protocol, LINE AI agent, LINE E2EE, Letter Sealing, local-first, open source">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/">
+  <link rel="alternate" type="text/plain" href="https://rikaidev.github.io/yomi/llms.txt" title="Yomi facts for AI agents">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Yomi — the personal LINE MCP server">
+  <meta property="og:description" content="Connect Claude or another local AI agent to your personal LINE chats. Read, reply, send images, and search conversations locally.">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi — the personal LINE MCP server">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi — the personal LINE MCP server">
+  <meta name="twitter:description" content="One-file Claude Desktop install. Read, reply, send images, and search your own LINE from an AI agent. Open source and local-first.">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="Yomi — the personal LINE MCP server">
+
+  <script id="yomi-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://rikaidev.github.io/yomi/#software",
+        "name": "Yomi — Personal LINE MCP Server",
+        "alternateName": [
+          "Yomi",
+          "読み",
+          "@rikaidev/yomi",
+          "LINE MCP for personal chats"
+        ],
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Model Context Protocol server",
+        "operatingSystem": "macOS, Linux, Windows",
+        "softwareVersion": "0.7.32",
+        "dateModified": "2026-12-26",
+        "inLanguage": "en",
+        "description": "An open-source personal LINE MCP server that lets Claude Desktop, Cowork, Claude Code, and other local AI agents read, reply to, send images to, and search a user's existing LINE conversations.",
+        "url": "https://rikaidev.github.io/yomi/",
+        "downloadUrl": "https://github.com/RikaiDev/yomi/releases/latest",
+        "installUrl": "https://github.com/RikaiDev/yomi/releases/latest",
+        "codeRepository": "https://github.com/RikaiDev/yomi",
+        "releaseNotes": "https://github.com/RikaiDev/yomi/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Read unread LINE messages",
+          "Reply and send encrypted images",
+          "Search messages locally",
+          "Surface what needs your attention across conversations",
+          "Decrypt LINE Letter Sealing on device",
+          "Install as a Claude Desktop MCPB extension"
+        ],
+        "author": {
+          "@type": "Organization",
+          "@id": "https://rikaidev.github.io/#organization"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://rikaidev.github.io/#organization"
+        },
+        "sameAs": [
+          "https://github.com/RikaiDev/yomi",
+          "https://www.npmjs.com/package/@rikaidev/yomi"
+        ],
+        "screenshot": "https://rikaidev.github.io/assets/og-yomi.png",
+        "softwareRequirements": "macOS, Linux, or Windows, plus your own LINE account and an MCP client. The Claude Desktop MCPB bundle requires no separate Node.js install; the npm path requires Node.js v22.13 or newer (except v23.0–v23.3).",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://rikaidev.github.io/#organization",
+        "name": "RikaiDev",
+        "url": "https://rikaidev.github.io/",
+        "sameAs": [
+          "https://github.com/RikaiDev",
+          "https://www.npmjs.com/package/@rikaidev/yomi"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a LINE MCP server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A LINE MCP server connects an MCP-compatible AI agent to LINE. Yomi connects Claude and other local AI agents to your own personal LINE account and existing conversations. LINE's official Bot MCP server is for LINE Official Accounts through the Messaging API."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Yomi free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Yomi is MIT-licensed and on GitHub — clone it, read it, run it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a bot account or LINE's official API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yomi logs in as a secondary device on your own account and speaks the protocol directly — no bot account, no official API, no webhook."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does Yomi process my LINE data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Messages and media are decrypted locally, and the search index stays on your device. Yomi communicates with LINE to access your account. The first semantic search downloads an embedding model from Hugging Face, but sends no LINE content there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI agents work with Yomi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yomi works with Claude Desktop, Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install Yomi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For Claude Desktop, download the latest .mcpb file for your operating system and open it with Claude Desktop. No separate Node.js or Bun install is required. Claude Code users can add the npm package with npx."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Yomi read my complete LINE history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not always. LINE may not give a secondary device older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing-decryption error instead of inventing content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this official, and is it allowed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unofficial. Yomi isn't affiliated with LINE. Using it may be against LINE's Terms of Service and carries a risk of rate-limiting or suspension. It's for reading your own account, at your own risk."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-1">
+  <!-- YOMI_PREPAINT:START -->
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="bg-paper text-ink font-sans">
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+    <symbol id="m-li" viewBox="0 0 100 100"><rect x="24" y="30" width="52" height="11" rx="5.5" fill="var(--color-accent,#B23A28)" class="blink"/><rect x="24" y="47" width="21" height="11" rx="5.5" fill="var(--color-ink,#1F1C17)"/><rect x="55" y="47" width="21" height="11" rx="5.5" fill="var(--color-ink,#1F1C17)"/><rect x="24" y="64" width="52" height="11" rx="5.5" fill="var(--color-ink,#1F1C17)"/></symbol>
+    <symbol id="m-li-lite" viewBox="0 0 100 100"><rect x="24" y="30" width="52" height="11" rx="5.5" fill="var(--color-accent,#B23A28)" class="blink"/><rect x="24" y="47" width="21" height="11" rx="5.5" fill="#EDE7DA"/><rect x="55" y="47" width="21" height="11" rx="5.5" fill="#EDE7DA"/><rect x="24" y="64" width="52" height="11" rx="5.5" fill="#EDE7DA"/></symbol>
+    <symbol id="m-yomi-lite" viewBox="0 0 100 100"><path d="M30 24 L48 50 L30 76" fill="none" stroke="#EDE7DA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 24 L52 50 L70 76" fill="none" stroke="#EDE7DA" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.6" fill="var(--color-accent,#B23A28)" class="pulse"/></symbol>
+  </defs></svg>
+
+  <div class="grain"></div>
+
+  <!-- header -->
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="home" data-shell-locale="en">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi home">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="Primary navigation">
+      <span class="rk-controls" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="#install" class="hidden md:inline hover:text-ink transition-colors">Install</a>
+      <a href="#how" class="hidden md:inline hover:text-ink transition-colors">How it works</a>
+      <a href="#faq" class="hidden sm:inline hover:text-ink transition-colors">FAQ</a>
+      <a href="/yomi/line-mcp/" class="rk-wide-nav hover:text-ink transition-colors">LINE MCP guide</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="Mobile navigation" data-menu-title="Navigate · 導覽" data-menu-note="YOMI · PERSONAL LINE MCP · RIKAIDEV" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="#install">Install</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="/yomi/line-mcp/">LINE MCP guide</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+  <!-- ===== hero ===== -->
+  <section class="yomi-hero mx-auto max-w-[1200px] px-6 md:px-10">
+    <div class="yomi-hero__grid grid grid-cols-1 gap-12 items-center">
+      <div class="yomi-hero__copy">
+        <div class="yomi-hero__eyebrow inline-flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.16em] uppercase text-sub border border-line rounded-full px-3.5 py-1.5">
+          <span class="w-[7px] h-[7px] rounded-full bg-accent pulse"></span><span data-t lang="en">Personal LINE · local-first</span><span data-t lang="zh">個人 LINE · 本機優先</span>
+        </div>
+        <h1 class="yomi-hero__title yomi-hero__title--en font-serif font-semibold" data-t lang="en">Your LINE,<br>readable by AI.</h1>
+        <h1 class="yomi-hero__title yomi-hero__title--zh font-semibold" data-t lang="zh">讓 AI 讀懂<br>你的 LINE</h1>
+        <p class="yomi-hero__lede font-sans font-light text-inksoft" data-t lang="en">Give Claude and local AI agents access to your personal LINE chats — read, reply, send images, and search. <b class="font-medium text-accent">E2EE stays on your device.</b></p>
+        <p class="yomi-hero__lede font-sans font-light text-inksoft" data-t lang="zh">讓 Claude 與本機 AI agent 讀取、回覆、傳圖和搜尋你的個人 LINE；<b class="font-medium text-accent">訊息與 E2EE 解密都留在裝置上。</b></p>
+
+        <div class="yomi-hero__version flex items-stretch rounded-[8px] overflow-hidden border border-line bg-card max-w-[520px]">
+          <span class="font-mono text-[12px] text-sub2 px-3 py-3 border-r border-line select-none">v<span data-yomi-version>0.7.32</span></span>
+          <span class="flex-1 font-mono text-[13px] text-accent px-4 py-3" data-t lang="en">One file. Open it. Done.</span><span class="flex-1 font-mono text-[13px] text-accent px-4 py-3" data-t lang="zh">一個檔案，開啟即安裝。</span>
+        </div>
+        <div class="flex gap-3 flex-wrap">
+          <a href="https://github.com/RikaiDev/yomi/releases/latest" target="_blank" rel="noopener" class="font-mono font-medium text-[14px] bg-accent text-hi px-6 py-[13px] rounded-[6px] hover:opacity-90 transition-opacity" data-t lang="en">Download extension →</a>
+          <a href="https://github.com/RikaiDev/yomi/releases/latest" target="_blank" rel="noopener" class="font-mono font-medium text-[14px] bg-accent text-hi px-6 py-[13px] rounded-[6px] hover:opacity-90 transition-opacity" data-t lang="zh">下載擴充套件 →</a>
+          <a href="#how" class="font-mono font-medium text-[14px] text-ink px-6 py-[13px] rounded-[6px] border border-linestrong hover:border-accent transition-colors" data-t lang="en">How it works</a>
+          <a href="#how" class="font-mono font-medium text-[14px] text-ink px-6 py-[13px] rounded-[6px] border border-linestrong hover:border-accent transition-colors" data-t lang="zh">運作方式</a>
+        </div>
+      </div>
+
+      <!-- hero terminal -->
+      <div class="yomi-console yomi-hero__console rounded-[12px] overflow-hidden shadow-[0_2px_0_rgba(31,28,23,0.12)]" data-reveal>
+        <div class="yomi-console__bar flex items-center gap-[7px] px-[18px] py-[13px]">
+          <div class="yomi-console__dot--red w-[11px] h-[11px] rounded-full"></div>
+          <div class="yomi-console__dot--amber w-[11px] h-[11px] rounded-full"></div>
+          <div class="yomi-console__dot--green w-[11px] h-[11px] rounded-full"></div>
+          <span class="yomi-console__muted font-mono text-[11px] ml-2">yomi — desktop extension</span>
+        </div>
+        <div class="rk-xscroll p-[22px] font-mono text-[12.5px] leading-[1.95]" data-t lang="en">
+          <span class="yomi-console__key">01</span> Download the file for your operating system<br>
+          <span class="yomi-console__key">02</span> Open it with Claude Desktop<br>
+          <span class="yomi-console__key">03</span> Review permissions, then select Install<br>
+          <span class="yomi-console__success">✓</span> 52 Yomi tools available to Claude<br><br>
+          <span class="yomi-console__muted">you ›</span> summarize my unread LINE messages<br>
+          <span class="text-accent">yomi ›</span> get_unread_digest()<br>
+          <span class="yomi-console__muted">// read locally · does not mark messages read</span><br>
+          <span class="yomi-console__key">summary ›</span> Three conversations need attention.<br>
+          &nbsp;&nbsp;Aya is waiting for approval on the new mark.
+        </div>
+        <div class="rk-xscroll p-[22px] font-mono text-[12.5px] leading-[1.95]" data-t lang="zh">
+          <span class="yomi-console__key">01</span> 下載適合你作業系統的檔案<br>
+          <span class="yomi-console__key">02</span> 用 Claude Desktop 開啟<br>
+          <span class="yomi-console__key">03</span> 確認權限後選擇安裝<br>
+          <span class="yomi-console__success">✓</span> Claude 可使用 52 個 Yomi 工具<br><br>
+          <span class="yomi-console__muted">你 ›</span> 整理我的 LINE 未讀訊息<br>
+          <span class="text-accent">yomi ›</span> get_unread_digest()<br>
+          <span class="yomi-console__muted">// 本機讀取 · 不會標示已讀</span><br>
+          <span class="yomi-console__key">摘要 ›</span> 三個對話需要你處理。<br>
+          &nbsp;&nbsp;Aya 正等你確認新版標記。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== marquee ===== -->
+  <div class="yomi-marquee border-y border-line">
+    <div class="rk-marquee" aria-hidden="true">
+      <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
+        <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
+      </div>
+      <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
+        <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
+      </div>
+    </div>
+    <button class="rk-marquee-toggle" type="button" aria-pressed="false" aria-label="Pause scrolling text" hidden>❚❚</button>
+  </div>
+
+  <!-- ===== install ===== -->
+  <section id="install" class="border-b border-line bg-paper2">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-20 md:py-[104px]">
+      <div class="font-mono text-[12px] tracking-[0.28em] uppercase text-sub mb-6" data-reveal>[ install · v<span data-yomi-version>0.7.32</span> ]</div>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[820px] mb-4" data-reveal data-t lang="en">No terminal. No Node. One local extension.</h2>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[820px] mb-4" data-reveal data-t lang="zh">不用終端機、不用 Node，一個本機擴充套件。</h2>
+      <p class="font-sans font-light text-[16px] leading-[1.9] text-sub max-w-[760px] mb-12" data-reveal data-t lang="en">Choose your operating system, download the <code>.mcpb</code> file, and open it with Claude Desktop. Review the permissions and select Install. Claude Desktop provides the runtime.</p>
+      <p class="font-sans font-light text-[16px] leading-[1.9] text-sub max-w-[760px] mb-12" data-reveal data-t lang="zh">選擇作業系統、下載 <code>.mcpb</code>，再用 Claude Desktop 開啟。確認權限後按下安裝；執行環境由 Claude Desktop 提供。</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line border border-line mb-8">
+        <a href="https://github.com/RikaiDev/yomi/releases/latest/download/yomi-darwin-arm64.mcpb" class="bg-card p-7 hover:bg-paper transition-colors" data-yomi-download="macOS Apple Silicon">
+          <div class="font-mono text-[12px] text-accent mb-3">APPLE SILICON</div><div class="font-serif text-[22px] mb-2">macOS</div><div class="font-mono text-[12px] text-sub" data-yomi-asset="yomi-darwin-arm64.mcpb">Download 23 MB →</div>
+        </a>
+        <a href="https://github.com/RikaiDev/yomi/releases/latest/download/yomi-win32-x64.mcpb" class="bg-card p-7 hover:bg-paper transition-colors" data-yomi-download="Windows x64">
+          <div class="font-mono text-[12px] text-accent mb-3">X64</div><div class="font-serif text-[22px] mb-2">Windows</div><div class="font-mono text-[12px] text-sub" data-yomi-asset="yomi-win32-x64.mcpb">Download 41 MB →</div>
+        </a>
+        <a href="https://github.com/RikaiDev/yomi/releases/latest/download/yomi-linux-x64.mcpb" class="bg-card p-7 hover:bg-paper transition-colors" data-yomi-download="Linux x64">
+          <div class="font-mono text-[12px] text-accent mb-3">X64</div><div class="font-serif text-[22px] mb-2">Linux</div><div class="font-mono text-[12px] text-sub" data-yomi-asset="yomi-linux-x64.mcpb">Download 26 MB →</div>
+        </a>
+      </div>
+      <div class="yomi-cli">
+        <div class="yomi-cli__heading">
+          <span class="yomi-cli__badge">CLI</span>
+          <span data-t lang="en">Using Claude Code or another MCP client?</span><span data-t lang="zh">使用 Claude Code 或其他 MCP client？</span>
+        </div>
+        <div class="yomi-cli__command rk-xscroll">
+          <span class="yomi-cli__prompt" aria-hidden="true">$</span>
+          <code>claude mcp add yomi -- npx @rikaidev/yomi</code>
+        </div>
+        <p class="yomi-cli__note" data-t lang="en">Requires Node.js 22.13+ (not 23.0–23.3) · Bun is not required</p><p class="yomi-cli__note" data-t lang="zh">需要 Node.js 22.13+（不含 23.0–23.3）· 不需要 Bun</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== the name ===== -->
+  <section id="name" class="border-b border-line">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-20 md:py-[104px]">
+      <div class="font-mono text-[12px] tracking-[0.28em] uppercase text-sub mb-6" data-reveal>[ the name · 読み ]</div>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[820px] mb-4" data-reveal data-t lang="en">One word, read three ways.</h2>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[820px] mb-4" data-reveal data-t lang="zh">一個詞，三種讀法。</h2>
+      <p class="font-sans font-light text-[16px] leading-[1.9] text-sub max-w-[640px] mb-14" data-reveal data-t lang="en">Every RikaiDev name carries more than one meaning. yomi carries three — and together they describe exactly what it does.</p>
+      <p class="font-sans font-light text-[16px] leading-[1.9] text-sub max-w-[640px] mb-14" data-reveal data-t lang="zh">每個 RikaiDev 名字都不只一層意思。yomi 有三層——合起來，正好說明它在做的事。</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line border border-line">
+        <div class="bg-card p-8 md:p-10 flex flex-col gap-4" data-reveal>
+          <div class="font-mincho text-[72px] leading-none text-ink">読</div>
+          <div class="font-serif text-[20px]" data-t lang="en">A reading</div><div class="font-serif text-[20px]" data-t lang="zh">讀</div>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="en">Not just parsing your messages — reading the situation, the way you would.</p>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="zh">不只是解析訊息——而是像你一樣，讀懂當下的情境。</p>
+        </div>
+        <div class="bg-card p-8 md:p-10 flex flex-col gap-4" data-reveal>
+          <div class="font-mincho text-[72px] leading-none text-ink">詠</div>
+          <div class="font-serif text-[20px]" data-t lang="en">To recite</div><div class="font-serif text-[20px]" data-t lang="zh">詠</div>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="en">It doesn't read in silence. It reads things back to you, through your agent.</p>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="zh">它不是默讀。它會透過你的 agent，把讀到的東西唸回給你。</p>
+        </div>
+        <div class="bg-card p-8 md:p-10 flex flex-col gap-4" data-reveal>
+          <div class="font-mincho text-[72px] leading-none text-accent">黄泉</div>
+          <div class="font-serif text-[20px]" data-t lang="en">The unreachable realm</div><div class="font-serif text-[20px]" data-t lang="zh">觸不到之地</div>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="en">The yomi in <i>yomigaeri</i> — returning from Yomi. Like a messenger moving between two realms, Yomi passes through sealing and silence to bring messages still readable deep inside your conversations back into the light. It does not summon history already lost; it helps what has not disappeared be seen again.</p>
+          <p class="font-sans font-light text-[14px] leading-[1.8] text-sub" data-t lang="zh">也是「黄泉帰り」——自黃泉歸來——裡的那個 <i>yomi</i>。Yomi 像一位往返兩界的使者，穿過封印與沉默，把埋在對話深處、仍能被讀取的訊息帶回光下。不是召回已經失去的歷史，而是讓尚未消失的事，再次被看見。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== how it works ===== -->
+  <section id="how" class="border-b border-line bg-paper2">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-20 md:py-[104px]">
+      <div class="font-mono text-[12px] tracking-[0.28em] uppercase text-sub mb-6" data-reveal>[ how it works ]</div>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[760px] mb-14" data-reveal data-t lang="en">No API. No bot account. No webhook.</h2>
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.22] max-w-[760px] mb-14" data-reveal data-t lang="zh">沒有 API、沒有 bot 帳號、沒有 webhook。</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
+        <div class="bg-card p-7 flex flex-col gap-3 min-h-[200px]" data-reveal><div class="font-mono text-[13px] text-accent">01</div><div class="font-serif text-[19px]" data-t lang="en">Pair as a device</div><div class="font-serif text-[19px]" data-t lang="zh">配對為裝置</div><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="en">Log in as a secondary device on your own LINE account.</p><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="zh">以次要裝置登入你自己的 LINE 帳號。</p></div>
+        <div class="bg-card p-7 flex flex-col gap-3 min-h-[200px]" data-reveal><div class="font-mono text-[13px] text-accent">02</div><div class="font-serif text-[19px]" data-t lang="en">Speak the protocol</div><div class="font-serif text-[19px]" data-t lang="zh">直接講協定</div><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="en">Talks LINE's TCompact-over-HTTPS directly — no browser in the loop.</p><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="zh">直接講 LINE 的 TCompact-over-HTTPS——過程沒有瀏覽器。</p></div>
+        <div class="bg-card p-7 flex flex-col gap-3 min-h-[200px]" data-reveal><div class="font-mono text-[13px] text-accent">03</div><div class="font-serif text-[19px]" data-t lang="en">Decrypt locally</div><div class="font-serif text-[19px]" data-t lang="zh">本機解密</div><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="en">Letter Sealing (E2EE) messages and media decrypt on your machine.</p><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="zh">Letter Sealing（E2EE）訊息與媒體在你的機器上解密。</p></div>
+        <div class="bg-card p-7 flex flex-col gap-3 min-h-[200px]" data-reveal><div class="font-mono text-[13px] text-accent">04</div><div class="font-serif text-[19px]" data-t lang="en">Expose to any agent</div><div class="font-serif text-[19px]" data-t lang="zh">開放給任何 agent</div><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="en">A small stdio MCP server. Point any MCP client at it.</p><p class="font-sans font-light text-[13.5px] leading-[1.8] text-sub" data-t lang="zh">一個小巧的 stdio MCP server。任何 MCP client 指過來即可。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== the full kit ===== -->
+  <section id="kit" class="border-b border-line">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-20 md:py-[104px]">
+      <div class="flex items-baseline justify-between flex-wrap gap-3 mb-14">
+        <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.15]" data-reveal>The full kit</h2>
+        <span class="font-mono text-[12px] text-sub" data-reveal data-t lang="en">everything yomi ships</span><span class="font-mono text-[12px] text-sub" data-reveal data-t lang="zh">yomi 帶的一切</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">◱</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Read</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Read any 1:1 or group chat, with history</span><span data-t lang="zh">讀任何一對一或群組聊天，含歷史</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Media &amp; stickers, decrypted locally</span><span data-t lang="zh">媒體與貼圖，本機解密</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Reads the situation, not just the text</span><span data-t lang="zh">讀懂情境，不只是文字</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">◲</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Write</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Reply, send images, mention people</span><span data-t lang="zh">回覆、傳圖、標註成員</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Explicit tools send now — not drafts</span><span data-t lang="zh">明確呼叫即送出——不是草稿</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Read receipts are a separate explicit action</span><span data-t lang="zh">已讀回條是另一個明確動作</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">⌕</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Search</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Search across available, indexed conversations</span><span data-t lang="zh">跨可取得、已索引的對話搜尋</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Local &amp; instant — nothing indexed remotely</span><span data-t lang="zh">本機、瞬間——不在遠端建索引</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Ask in natural language via your agent</span><span data-t lang="zh">透過 agent 用自然語言問</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">◐</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Insight</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Surfaces which conversations are waiting on you</span><span data-t lang="zh">浮現哪些對話正在等你回</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Maps the people who bridge your conversations</span><span data-t lang="zh">找出串起你各對話的橋樑人物</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">A compact context network — not a message dump</span><span data-t lang="zh">精簡的情境網路——不是倒訊息</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">⚿</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Security</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Letter Sealing (E2EE) decrypted on-device</span><span data-t lang="zh">Letter Sealing（E2EE）在裝置上解密</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Local search index and embedding inference</span><span data-t lang="zh">搜尋索引與 embedding inference 都在本機</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Reads your own account only</span><span data-t lang="zh">只讀你自己的帳號</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">◈</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Runtime</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Desktop Extension — no separate runtime</span><span data-t lang="zh">Desktop Extension——不用另裝 runtime</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">macOS, Linux, Windows</span><span data-t lang="zh">macOS、Linux、Windows</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">Also available from npm via <code class="text-accent">npx</code></span><span data-t lang="zh">也可透過 npm 的 <code class="text-accent">npx</code> 執行</span></li>
+          </ul>
+        </div>
+        <div data-reveal>
+          <div class="flex items-center gap-3 mb-4"><span class="font-mono text-[13px] text-accent">◇</span><h3 class="font-mono font-bold text-[15px] tracking-[0.08em] uppercase">Integration</h3></div>
+          <ul class="font-mono text-[13px] leading-[2] text-sub space-y-1">
+            <li><span class="text-accent">→</span> <span data-t lang="en">Claude Desktop, Cowork, Code, and MCP clients</span><span data-t lang="zh">Claude Desktop、Cowork、Code 與 MCP clients</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">stdio server — no port, no host</span><span data-t lang="zh">stdio server——不用埠、不用架站</span></li>
+            <li><span class="text-accent">→</span> <span data-t lang="en">MIT-licensed, open on GitHub</span><span data-t lang="zh">MIT 授權，GitHub 開源</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="border-b border-line bg-paper2">
+    <div class="mx-auto max-w-[960px] px-6 md:px-10 py-20 md:py-[104px]">
+      <h2 class="font-serif font-medium text-[clamp(28px,4.4vw,52px)] leading-[1.15] mb-14" data-reveal>FAQ</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">01</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">What is a LINE MCP server?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">什麼是 LINE MCP server？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">A LINE MCP server connects an MCP-compatible AI agent to LINE. Yomi connects Claude and other local AI agents to your own personal LINE account and existing conversations. LINE's official Bot MCP server is for LINE Official Accounts through the Messaging API.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">LINE MCP server 讓支援 MCP 的 AI agent 連接 LINE。Yomi 把你個人的現有 LINE 帳號與對話接給 Claude 及其他本機 AI agent。LINE 官方的 Bot MCP server 則是供 LINE 官方帳號透過 Messaging API 使用。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">02</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Is Yomi free and open source?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 是免費且開源的嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Yes. Yomi is MIT-licensed and on GitHub — clone it, read it, run it.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">是的。Yomi 採 MIT 授權、放在 GitHub——clone、閱讀、執行都可以。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">03</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Do I need a bot account or LINE's official API?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">需要 bot 帳號或 LINE 官方 API 嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">No. Yomi logs in as a secondary device on your own account and speaks the protocol directly — no bot account, no official API, no webhook.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">不用。Yomi 以次要裝置登入你自己的帳號、直接講協定——不用 bot 帳號、官方 API 或 webhook。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">04</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Where does Yomi process my LINE data?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 在哪裡處理我的 LINE 資料？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Messages and media are decrypted locally, and the search index stays on your device. Yomi communicates with LINE to access your account. The first semantic search downloads an embedding model from Hugging Face, but sends no LINE content there.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">訊息與媒體在本機解密，搜尋索引也留在裝置上。Yomi 仍會與 LINE 通訊以存取你的帳號；第一次語意搜尋會從 Hugging Face 下載 embedding 模型，但不會傳送 LINE 內容過去。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">05</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Which AI agents work with Yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">哪些 AI agent 可以用 Yomi？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Yomi works with Claude Desktop, Cowork through the desktop app, Claude Code, and other local clients that support stdio MCP servers.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Yomi 支援 Claude Desktop、透過桌面 App 使用的 Cowork、Claude Code，以及其他支援 stdio MCP server 的本機 client。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">06</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">How do I install Yomi?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">如何安裝 Yomi？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">For Claude Desktop, download the latest <code>.mcpb</code> file for your operating system and open it with Claude Desktop. No separate Node.js or Bun install is required. Claude Code users can add the npm package with <code>npx</code>.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">Claude Desktop 使用者只要下載作業系統對應的最新版 <code>.mcpb</code> 並用 Claude Desktop 開啟，不必另裝 Node.js 或 Bun。Claude Code 使用者可透過 <code>npx</code> 加入 npm 套件。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">07</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Can Yomi read my complete LINE history?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">Yomi 能讀取完整 LINE 歷史嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Not always. LINE may not give a secondary device older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing-decryption error instead of inventing content.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">不一定。LINE 可能不會把較舊的一對一歷史或已輪替的群組加密金鑰交給次要裝置。Yomi 會明確回報缺少解密材料，不會捏造內容。</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-[40px_1fr] gap-5 py-7 border-t border-b border-line" data-reveal>
+          <div class="font-mono text-[13px] text-accent">08</div>
+          <div>
+            <h3 class="font-serif text-[20px] mb-2" data-t lang="en">Is this official, and is it allowed?</h3><h3 class="font-serif text-[20px] mb-2" data-t lang="zh">這是官方的嗎？可以用嗎？</h3>
+            <p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="en">Unofficial. Yomi isn't affiliated with LINE. Using it may be against LINE's Terms of Service and carries a risk of rate-limiting or suspension. It's for reading your own account, at your own risk.</p><p class="font-sans font-light text-[14.5px] leading-[1.85] text-sub" data-t lang="zh">非官方。Yomi 與 LINE 無關聯。使用它可能違反 LINE 服務條款，並有被限流或停權的風險。它是用來讀你自己的帳號，請自行承擔風險。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== big CTA (full-bleed 朱) ===== -->
+  <section class="yomi-cta">
+    <div class="mx-auto max-w-[1200px] px-6 md:px-10 py-24 md:py-32 text-center">
+      <svg viewBox="0 0 100 100" width="64" height="64" class="mark mx-auto mb-8" aria-hidden="true"><path d="M30 24 L48 50 L30 76" fill="none" stroke="#F4F0E7" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 24 L52 50 L70 76" fill="none" stroke="#F4F0E7" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.8" fill="#1F1C17" class="pulse"/></svg>
+      <h2 class="font-serif font-semibold text-[clamp(36px,6.5vw,80px)] leading-[1.02] mb-8" data-t lang="en">Give your agent<br>a reading.</h2>
+      <h2 class="font-serif font-semibold text-[clamp(36px,6.5vw,80px)] leading-[1.02] mb-8" data-t lang="zh">讓你的 agent，<br>替你讀一次。</h2>
+      <div class="max-w-[520px] mx-auto">
+        <div class="yomi-cta__command flex items-stretch rounded-[8px] overflow-hidden mb-5">
+          <span class="yomi-cta__version font-mono text-[12px] px-3 py-3 border-r select-none">v<span data-yomi-version>0.7.32</span></span>
+          <span class="flex-1 font-mono text-[13px] px-4 py-3 text-left">Download · open · install</span>
+        </div>
+        <div class="flex gap-3 justify-center flex-wrap">
+          <a href="https://github.com/RikaiDev/yomi/releases/latest" target="_blank" rel="noopener" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px] transition-opacity hover:opacity-90" data-t lang="en">Download extension →</a>
+          <a href="https://github.com/RikaiDev/yomi/releases/latest" target="_blank" rel="noopener" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px] transition-opacity hover:opacity-90" data-t lang="zh">下載擴充套件 →</a>
+          <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px] transition-opacity hover:opacity-90">★ Star yomi on GitHub ↗</a>
+          <a href="/" class="yomi-cta__tertiary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px] border transition-colors" data-t lang="en">All RikaiDev tools</a>
+          <a href="/" class="yomi-cta__tertiary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px] border transition-colors" data-t lang="zh">所有 RikaiDev 工具</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- footer -->
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">Read your LINE — and the context around it.</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">Product home</a> · <a href="/yomi/zh-tw/" class="hover:text-accent" data-locale-target="zh-Hant-TW">繁中</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

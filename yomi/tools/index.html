@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-page-language-mode="route" data-locale="en" data-locale-autodetect data-locale-alternate="/yomi/zh-tw/tools/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yomi MCP Tools Reference — 52 LINE Tools for AI Agents</title>
+  <meta name="description" content="Reference for all 52 Yomi MCP tools: reading unread LINE chats, searching messages, sending encrypted media, managing contacts and groups, style rules, and persona memory.">
+  <meta name="keywords" content="Yomi MCP tools, LINE MCP server tools, MCP tool list, search_messages, get_unread_digest, LINE AI agent">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/tools/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/tools/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/tools/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/tools/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Yomi MCP tools — 52 LINE tools for AI agents">
+  <meta property="og:description" content="All 52 Yomi MCP tools grouped by session, reading, sending, contacts, search, and style memory.">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/tools/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi MCP tools reference">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi MCP tools reference — 52 tools">
+  <meta name="twitter:description" content="Session, reading, sending, contacts, search, and style tools in one reference.">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="Yomi MCP tools reference — 52 tools">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/tools/#article",
+        "headline": "Yomi MCP Tools Reference — 52 LINE Tools for AI Agents",
+        "description": "Reference for all 52 Yomi MCP tools: reading unread LINE chats, searching messages, sending encrypted media, managing contacts and groups, style rules, and persona memory.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/tools/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tools reference",
+            "item": "https://rikaidev.github.io/yomi/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/tools/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many tools does Yomi provide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yomi provides 52 MCP tools across six groups: session, reading and insight, sending and reactions, contacts and groups, search and privacy scope, and style or persona memory."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do the tools run through LINE or locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reading and sending tools communicate with LINE through your logged-in session. Search, scope, and privacy tools operate on Yomi local SQLite database; get_scope_policy works without a LINE login."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What format do tool results use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Large read results use TOON to reduce tokens. Small status and write results return compact JSON, and errors are plain text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are sending tools real actions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Sending, editing, reaction, and group tools take effect immediately in LINE. Decide with your client permission model which tools an agent may call."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="en">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi home">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="Primary navigation">
+      <span class="rk-controls" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/tools/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="/yomi/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP guide</a>
+      <a href="/yomi/install/" class="hidden sm:inline hover:text-ink">Install</a>
+      <a href="/yomi/" class="rk-wide-nav hover:text-ink">Product home</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="Mobile navigation" data-menu-title="Yomi field guide" data-menu-note="PERSONAL LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="Display controls" data-theme-only></span>
+      <a href="/yomi/line-mcp/">LINE MCP guide</a>
+      <a href="/yomi/install/">Install</a>
+      <a href="/yomi/tools/">Tools</a>
+      <a href="/yomi/">Product home</a>
+      <a href="/yomi/zh-tw/tools/" hreflang="zh-Hant-TW" data-locale-target="zh-Hant-TW">繁中</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="Breadcrumb">
+          <a href="/">RikaiDev</a> / <a href="/yomi/">Yomi</a> / Tools reference
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">REFERENCE · 52 MCP TOOLS</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">The 52 MCP tools Yomi exposes to your AI agent</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Yomi gives an MCP client explicit, typed tools instead of screen scraping. Read tools use TOON to keep large results compact; small status and write results return compact JSON.</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">The short answer:</strong> Yomi ships 52 MCP tools across six groups: session, reading and insight, sending and reactions, contacts and groups, search and privacy scope, and style or persona memory.
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Tool reference by group</h2>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Session · 3 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Sign in on your own account and close the session cleanly.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>login</code></th><td>Log in to LINE with a device slot (primary or secondary) and a method (phone, email, or qr). Secondary is the default and coexists with the official desktop app.</td></tr>
+                  <tr><th><code>login_complete</code></th><td>Finish a login that login started, relay the PIN, and complete approval on your phone.</td></tr>
+                  <tr><th><code>logout</code></th><td>Revoke the current LINE session server-side and clear stored credentials.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Reading and insight · 7 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Local reads of conversations, media, and what needs your attention.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>list_conversations</code></th><td>List chats, groups, and rooms with unread counts, a last-message preview, and the last message time.</td></tr>
+                  <tr><th><code>get_chat_messages</code></th><td>Read one conversation with E2EE decryption, pagination with before, and mention metadata when present.</td></tr>
+                  <tr><th><code>get_unread_digest</code></th><td>Fetch unread conversations and recent decrypted messages without marking anything read.</td></tr>
+                  <tr><th><code>get_message_media</code></th><td>Download and decrypt a media message of any downloadable type: image, video, audio, or file.</td></tr>
+                  <tr><th><code>get_message_image</code></th><td>Download and decrypt an image message; a legacy alias restricted to images.</td></tr>
+                  <tr><th><code>get_action_items</code></th><td>Analyze conversations for who likely needs to act next (ball in your court or theirs).</td></tr>
+                  <tr><th><code>get_insight</code></th><td>Assemble a local context summary: per-chat reply rhythm, conversations waiting on your reply, and connectors.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Sending and reactions · 15 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Real write actions. Each call takes effect immediately in LINE.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>send_message</code></th><td>Send an E2EE text message immediately; optional mentions create real LINE mentions.</td></tr>
+                  <tr><th><code>send_image</code></th><td>Encrypt, upload, and send an E2EE image to a 1:1 chat, group, or room.</td></tr>
+                  <tr><th><code>send_file</code></th><td>Send an E2EE file attachment of any type through the same encrypt-upload-send pipeline.</td></tr>
+                  <tr><th><code>send_audio</code></th><td>Send an E2EE audio message from a file path or audio source.</td></tr>
+                  <tr><th><code>send_video</code></th><td>Send an E2EE video using LINE chunked video encryption so it plays natively.</td></tr>
+                  <tr><th><code>send_location</code></th><td>Send a map pin with latitude, longitude, and an optional place name and address.</td></tr>
+                  <tr><th><code>send_contact</code></th><td>Share a tappable LINE contact card for a contact MID.</td></tr>
+                  <tr><th><code>send_sticker</code></th><td>Send a sticker from a sticker package that your account owns.</td></tr>
+                  <tr><th><code>list_stickers</code></th><td>List the sticker packages this LINE account owns and can send.</td></tr>
+                  <tr><th><code>search_stickers</code></th><td>Search owned sticker packages by title and expand matches into sticker ids.</td></tr>
+                  <tr><th><code>preview_sticker</code></th><td>Show sticker preview images from the public sticker CDN before sending.</td></tr>
+                  <tr><th><code>mark_read</code></th><td>Send a LINE read receipt up to a message or up to the latest message.</td></tr>
+                  <tr><th><code>react_message</code></th><td>Add a reaction (LIKE, LOVE, LAUGH, SURPRISE, SAD, ANGRY) to a message.</td></tr>
+                  <tr><th><code>cancel_reaction</code></th><td>Remove this account reaction from a message.</td></tr>
+                  <tr><th><code>unsend_message</code></th><td>Retract one of your own messages for everyone; this cannot be undone.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Contacts and groups · 14 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Look up people, manage friends, and administer groups and rooms.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>find_contact</code></th><td>Find LINE friends by display name substring and return their MIDs.</td></tr>
+                  <tr><th><code>search_contact</code></th><td>Read-only lookup by LINE ID, phone number, or invitation ticket.</td></tr>
+                  <tr><th><code>add_contact</code></th><td>Add people to your LINE friends by MID, LINE ID, or phone number.</td></tr>
+                  <tr><th><code>list_contacts</code></th><td>List the full LINE friend list with MIDs and display names.</td></tr>
+                  <tr><th><code>get_group_members</code></th><td>List the members of one group with MIDs and display names.</td></tr>
+                  <tr><th><code>rename_group</code></th><td>Rename a group or room; the new name is visible to every member.</td></tr>
+                  <tr><th><code>invite_member</code></th><td>Invite members into a group; invitees must accept before joining.</td></tr>
+                  <tr><th><code>kick_member</code></th><td>Remove members from a group; they lose access immediately.</td></tr>
+                  <tr><th><code>leave_group</code></th><td>Leave a group with this account; the account loses access to its history.</td></tr>
+                  <tr><th><code>create_group</code></th><td>Create a new group or room with the given members without sending a message.</td></tr>
+                  <tr><th><code>add_friend</code></th><td>Add a person to your LINE friends by MID.</td></tr>
+                  <tr><th><code>block_contact</code></th><td>Block a contact so they can no longer message you.</td></tr>
+                  <tr><th><code>unblock_contact</code></th><td>Unblock a previously blocked contact.</td></tr>
+                  <tr><th><code>accept_invitation</code></th><td>Accept a group or chat invitation and join the chat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Search and privacy scope · 6 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Local search over your indexed messages and controls over what is indexed.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>search_messages</code></th><td>Search indexed messages with hybrid FTS5 keyword and semantic ranking; reports which mode was used.</td></tr>
+                  <tr><th><code>collect_messages</code></th><td>Index recent messages into the local SQLite database; embeddings are added in the background.</td></tr>
+                  <tr><th><code>exclude_chats</code></th><td>Add chats to the privacy denylist and purge their already-indexed local data.</td></tr>
+                  <tr><th><code>include_chats</code></th><td>Remove chats from the denylist; deleted local data is not restored.</td></tr>
+                  <tr><th><code>list_excluded_chats</code></th><td>List the conversations currently on the privacy denylist.</td></tr>
+                  <tr><th><code>get_scope_policy</code></th><td>Return the data-capture privacy policy and excluded conversations; works without LINE login.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">Style and persona memory · 7 tools</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">Measured writing style, explicit rules, and persona notes with evidence.</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+              <tbody>
+                  <tr><th><code>get_style_profile</code></th><td>Return measured writing statistics, saved style rules, and vocabulary seen in a conversation.</td></tr>
+                  <tr><th><code>get_style_evidence</code></th><td>Show the owner own messages used as evidence for style rules.</td></tr>
+                  <tr><th><code>add_style_rule</code></th><td>Save a writing rule with the owner sentence as evidence and its applicability.</td></tr>
+                  <tr><th><code>get_style_rules</code></th><td>List active style rules, optionally including superseded ones.</td></tr>
+                  <tr><th><code>get_persona_graph</code></th><td>Return a graph of the address forms and work styles used with people in your conversations.</td></tr>
+                  <tr><th><code>add_persona_fact</code></th><td>Record a conclusion about a person from persona evidence.</td></tr>
+                  <tr><th><code>get_persona_evidence</code></th><td>Read persisted persona evidence: address forms, delegated work, and supporting messages.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Frequently asked questions</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>How many tools does Yomi provide?</summary>
+            <p>Yomi provides 52 MCP tools across six groups: session, reading and insight, sending and reactions, contacts and groups, search and privacy scope, and style or persona memory.</p>
+          </details>
+          <details>
+            <summary>Do the tools run through LINE or locally?</summary>
+            <p>Reading and sending tools communicate with LINE through your logged-in session. Search, scope, and privacy tools operate on Yomi local SQLite database; get_scope_policy works without a LINE login.</p>
+          </details>
+          <details>
+            <summary>What format do tool results use?</summary>
+            <p>Large read results use TOON to reduce tokens. Small status and write results return compact JSON, and errors are plain text.</p>
+          </details>
+          <details>
+            <summary>Are sending tools real actions?</summary>
+            <p>Yes. Sending, editing, reaction, and group tools take effect immediately in LINE. Decide with your client permission model which tools an agent may call.</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">Connect your personal LINE to an AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop can install the MCPB extension for your operating system. Claude Code and other local MCP clients can run the npm package.</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">Download latest release →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">Read your LINE — and the context around it.</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">Product home</a> · <a href="/yomi/zh-tw/tools/" class="hover:text-accent" data-locale-target="zh-Hant-TW">繁中</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

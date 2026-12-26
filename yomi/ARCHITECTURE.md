@@ -8,8 +8,14 @@ Yomi uses one shared site shell and one route-based language model.
   Chinese. The localized home is generated from the English source document by
   `scripts/sync-yomi-home-locale.mjs` so their structure cannot drift.
 - Search-focused guides also use separate canonical URLs:
-  `/yomi/line-mcp/` and `/yomi/zh-tw/line-mcp/`. Their language controls always
-  navigate to the reciprocal route; guide content must not use `data-t` swaps.
+  `/yomi/line-mcp/`, `/yomi/zh-tw/line-mcp/`, and `/ja/line-mcp/`. Their language
+  controls always navigate to the reciprocal route; guide content must not use
+  `data-t` swaps.
+- The English and Traditional Chinese query-cluster pages (`install`,
+  `line-bot-mcp-vs-yomi`, `tools`, `security`, `changelog`) are generated from
+  `scripts/sources/yomi-cluster-content.mjs` by `scripts/sync-yomi-clusters.mjs`
+  so their structure and structured data cannot drift. The Japanese guide is a
+  standalone page that must match the guide structure.
 - Every localized page family must publish reciprocal `hreflang` entries for `en`,
   `zh-Hant-TW`, and `x-default`.
 - English entry routes run `assets/locale-router.js` before first paint. A first
@@ -26,9 +32,10 @@ between `YOMI_SHELL` markers by hand.
 After changing the renderer, regenerate and audit:
 
 ```sh
-node scripts/sync-yomi-shell.mjs
+node scripts/sync-yomi-clusters.mjs
 node scripts/sync-yomi-home-locale.mjs
 node scripts/sync-yomi-shell.mjs
+node scripts/sync-yomi-clusters.mjs --check
 node scripts/sync-yomi-home-locale.mjs --check
 node scripts/sync-yomi-shell.mjs --check
 node scripts/audit-yomi-site.mjs
@@ -40,6 +47,8 @@ node scripts/audit-yomi-site.mjs
 
 The `yomi-site-audit` workflow prevents generated shell drift, missing SEO
 contracts, duplicate shell regions, and accidental client-side language swaps
-inside localized guide documents. It also compares the semantic tag, class,
-and section-id structure of both guide routes so translations cannot silently
-develop a different page architecture.
+inside localized guide documents. It verifies every localized page family's
+hreflang set, TechArticle and FAQPage parity with visible content, HowTo steps
+for the install page, sitemap `lastmod` alignment, and compares the semantic
+tag, class, and section-id structure within each page family so translations
+cannot silently develop a different page architecture.

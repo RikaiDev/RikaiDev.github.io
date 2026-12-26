@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" data-page-language-mode="route" data-locale="en" data-locale-autodetect data-locale-alternate="/yomi/zh-tw/security/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yomi Security and E2EE — How Your LINE Data Stays Local</title>
+  <meta name="description" content="How Yomi handles LINE Letter Sealing (E2EE), local decryption on your device, the on-device SQLite search index, credential storage, and chat-level privacy denylists.">
+  <meta name="keywords" content="Yomi security, LINE E2EE, Letter Sealing, local-first MCP server, LINE privacy, on-device decryption">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/security/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/security/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/security/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/security/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Yomi security and E2EE — your LINE data stays local">
+  <meta property="og:description" content="Letter Sealing decryption, a local SQLite search index, and chat-level privacy controls.">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/security/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi security and E2EE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi security and E2EE">
+  <meta name="twitter:description" content="Local decryption, local search index, and chat-level privacy controls.">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="Yomi security and E2EE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/security/#article",
+        "headline": "Yomi Security and E2EE — How Your LINE Data Stays Local",
+        "description": "How Yomi handles LINE Letter Sealing (E2EE), local decryption on your device, the on-device SQLite search index, credential storage, and chat-level privacy denylists.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/security/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Security",
+            "item": "https://rikaidev.github.io/yomi/security/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/security/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Yomi send LINE messages to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yomi decrypts messages and media on your device and keeps its search index local. It communicates with LINE to access your account; the only optional third-party call downloads embedding model weights from HuggingFace, with no LINE content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does Yomi store credentials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the platform credential store where available (macOS Keychain), with a local JSON fallback. logout revokes the session server-side and clears stored credentials."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I exclude a chat from local indexing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. exclude_chats adds a chat to the privacy denylist and deletes its already-indexed local data; list_excluded_chats and get_scope_policy show the current policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do some messages fail to decrypt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A secondary device may not receive older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing_decrypt_material error instead of inventing content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Yomi official?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yomi is an independent open-source project, not affiliated with or endorsed by LINE. Using it may conflict with LINE Terms of Service."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="en">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi home">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="Primary navigation">
+      <span class="rk-controls" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/security/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="/yomi/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP guide</a>
+      <a href="/yomi/install/" class="hidden sm:inline hover:text-ink">Install</a>
+      <a href="/yomi/" class="rk-wide-nav hover:text-ink">Product home</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="Mobile navigation" data-menu-title="Yomi field guide" data-menu-note="PERSONAL LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="Display controls" data-theme-only></span>
+      <a href="/yomi/line-mcp/">LINE MCP guide</a>
+      <a href="/yomi/install/">Install</a>
+      <a href="/yomi/tools/">Tools</a>
+      <a href="/yomi/">Product home</a>
+      <a href="/yomi/zh-tw/security/" hreflang="zh-Hant-TW" data-locale-target="zh-Hant-TW">繁中</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="Breadcrumb">
+          <a href="/">RikaiDev</a> / <a href="/yomi/">Yomi</a> / Security
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">SECURITY · LOCAL-FIRST · E2EE</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">Your LINE messages are decrypted on your device</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Yomi is local-first by design: it signs in as a secondary device on your own account, decrypts Letter Sealing messages on your computer, and indexes them in a local SQLite database that stays on disk.</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">The short answer:</strong> Messages and media are decrypted and indexed locally. Yomi talks to LINE to access your account, and the optional one-time embedding model download fetches weights only. No message content is uploaded by Yomi.
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">What stays on your computer</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi decrypts LINE Letter Sealing (E2EE) messages and media on your device and stores its cross-conversation search index in a local SQLite file (data/search-index.db). The database is gitignored and never uploaded by Yomi.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Credentials live in the platform credential store where available (macOS Keychain), with a local JSON fallback. Session tokens, refresh tokens, certificates, and the E2EE keychain are only used to talk to LINE from your machine.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">When multiple MCP clients connect, Yomi runs one shared local daemon over a Unix socket or Windows named pipe so it does not open duplicate LINE sessions.</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">How decryption works</h2>
+          <div class="guide-steps grid md:grid-cols-2 gap-px bg-line border border-line mb-14">
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">01 · SECONDARY DEVICE</p><h3 class="font-serif text-[21px] mb-3">Sign in with your own account</h3><p class="text-sub leading-[1.8]">Yomi signs in as a secondary device (or primary if you choose). It does not create or rotate LINE group keys.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">02 · LETTER SEALING</p><h3 class="font-serif text-[21px] mb-3">Decrypt E2EE locally</h3><p class="text-sub leading-[1.8]">Pairwise and group messages decrypt on your device with keys synced during pairing. Media decrypts through the same account keychain.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">03 · HONEST ERRORS</p><h3 class="font-serif text-[21px] mb-3">Report missing keys</h3><p class="text-sub leading-[1.8]">When LINE withholds an older key epoch or older 1:1 history, Yomi returns an explicit missing_decrypt_material error instead of inventing placeholders.</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">04 · LOCAL INDEX</p><h3 class="font-serif text-[21px] mb-3">Search without the cloud</h3><p class="text-sub leading-[1.8]">Search uses SQLite FTS5 keyword ranking and optional local embeddings. Nothing leaves your machine; the query runs on your CPU.</p></div>
+          </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">The one network call outside LINE</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">The first semantic search or indexing run may download the embedding model onnx-community/embeddinggemma-2-ONNX (about 90 MB) from HuggingFace and cache it locally. The download carries model weights only: no message content and no LINE data. After that, search runs offline, and inference runs locally in a separate process while the machine is idle.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">For an air-gapped setup, pre-populate the transformers.js cache before the first search, or stay with keyword search.</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Chat-level privacy controls</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi indexes conversations locally by default so search works across chats. You can exclude any conversation with exclude_chats: excluded chats are skipped by collection and search, and already-indexed local data is deleted.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">include_chats re-allows a chat for future capture but does not restore purged data. list_excluded_chats shows the current denylist, and get_scope_policy returns the data-capture policy without requiring a LINE login.</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Limits and risks you should know</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi is unofficial and not affiliated with LINE. Running an additional client may conflict with LINE Terms of Service and can carry rate-limiting or account-suspension risk. Use it only with your own account.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE may not give a secondary device older one-to-one history or superseded group encryption keys. Yomi reports missing decryption material instead of fabricating content.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Read PRIVACY.md and call get_scope_policy in the repository for the full data-capture disclosure.</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Frequently asked questions</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>Does Yomi send LINE messages to the cloud?</summary>
+            <p>No. Yomi decrypts messages and media on your device and keeps its search index local. It communicates with LINE to access your account; the only optional third-party call downloads embedding model weights from HuggingFace, with no LINE content.</p>
+          </details>
+          <details>
+            <summary>Where does Yomi store credentials?</summary>
+            <p>In the platform credential store where available (macOS Keychain), with a local JSON fallback. logout revokes the session server-side and clears stored credentials.</p>
+          </details>
+          <details>
+            <summary>Can I exclude a chat from local indexing?</summary>
+            <p>Yes. exclude_chats adds a chat to the privacy denylist and deletes its already-indexed local data; list_excluded_chats and get_scope_policy show the current policy.</p>
+          </details>
+          <details>
+            <summary>Why do some messages fail to decrypt?</summary>
+            <p>A secondary device may not receive older one-to-one history or superseded group encryption keys. Yomi returns an explicit missing_decrypt_material error instead of inventing content.</p>
+          </details>
+          <details>
+            <summary>Is Yomi official?</summary>
+            <p>No. Yomi is an independent open-source project, not affiliated with or endorsed by LINE. Using it may conflict with LINE Terms of Service.</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">Connect your personal LINE to an AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop can install the MCPB extension for your operating system. Claude Code and other local MCP clients can run the npm package.</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">Download latest release →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">Read your LINE — and the context around it.</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">Product home</a> · <a href="/yomi/zh-tw/security/" class="hover:text-accent" data-locale-target="zh-Hant-TW">繁中</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

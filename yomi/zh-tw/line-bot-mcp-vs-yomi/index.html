@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-page-language-mode="route" data-locale="zh-Hant-TW" data-locale-alternate="/yomi/line-bot-mcp-vs-yomi/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE Bot MCP 與 Yomi 差在哪？官方 Bot 與個人 LINE 的比較</title>
+  <meta name="description" content="比較 LINE 官方 Bot MCP 與 Yomi：官方 Bot MCP 透過 Messaging API 操作 LINE Official Account，Yomi 則連接你自己的個人 LINE 帳號。">
+  <meta name="keywords" content="LINE Bot MCP, LINE MCP server, LINE Official Account, Yomi, 個人 LINE, Messaging API, LINE AI agent">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="LINE Bot MCP 與 Yomi 差在哪？">
+  <meta property="og:description" content="官方 LINE Bot MCP 操作 LINE Official Account；Yomi 把你自己的個人 LINE 帳號接給本機 AI agent。">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LINE Bot MCP 與 Yomi 的比較">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LINE Bot MCP 與 Yomi 差在哪？">
+  <meta name="twitter:description" content="官方 Bot MCP 對應 Official Account；Yomi 對應個人 LINE 對話。">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta name="twitter:image:alt" content="LINE Bot MCP 與 Yomi 差在哪？">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/#article",
+        "headline": "LINE Bot MCP 與 Yomi：哪一種 LINE MCP Server 適合你的帳號？",
+        "description": "比較 LINE 官方 Bot MCP 與 Yomi：官方 Bot MCP 透過 Messaging API 操作 LINE Official Account，Yomi 則連接你自己的個人 LINE 帳號。",
+        "inLanguage": "zh-Hant-TW",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "LINE Bot MCP 與 Yomi",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/#faq",
+        "inLanguage": "zh-Hant-TW",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "LINE 官方 Bot MCP 能讀取我的個人 LINE 聊天嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不能。官方 Bot MCP 透過 Messaging API 操作 LINE Official Account，你既有的個人聊天不屬於那個通道。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Yomi 需要 LINE Official Account 或機器人嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。Yomi 以次要裝置登入你自己的 LINE 帳號，不需建立 Bot 帳號、channel access token 或 webhook。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以同時使用官方 Bot MCP 與 Yomi 嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。兩者連接不同帳號：Bot MCP 對應 LINE Official Account，Yomi 對應你的個人 LINE 帳號。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "只想讀取個人未讀訊息，該選哪一個？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "選 Yomi。官方 Bot MCP 看不到個人聊天；Yomi 會把你個人帳號的未讀對話、訊息搜尋與回覆提供給本機 MCP client。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="zh-Hant-TW">
+    <a href="/yomi/zh-tw/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi 產品首頁">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="主要導覽">
+      <span class="rk-controls" role="group" aria-label="網站控制" data-language-href="/yomi/line-bot-mcp-vs-yomi/" data-language-label="English" data-language-locale="en"></span>
+      <a href="/yomi/zh-tw/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/" class="hidden sm:inline hover:text-ink">安裝</a>
+      <a href="/yomi/zh-tw/" class="rk-wide-nav hover:text-ink">產品首頁</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="開啟導覽選單" data-label-open="開啟導覽選單" data-label-close="關閉導覽選單"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="手機導覽" data-menu-title="Yomi 使用指南" data-menu-note="個人 LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="顯示控制" data-theme-only></span>
+      <a href="/yomi/zh-tw/line-mcp/">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/">安裝</a>
+      <a href="/yomi/zh-tw/tools/">工具</a>
+      <a href="/yomi/zh-tw/">產品首頁</a>
+      <a href="/yomi/line-bot-mcp-vs-yomi/" hreflang="en" data-locale-target="en">English</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="麵包屑">
+          <a href="/">RikaiDev</a> / <a href="/yomi/zh-tw/">Yomi</a> / LINE Bot MCP 與 Yomi
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">COMPARISON · LINE BOT MCP VS YOMI</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">LINE Bot MCP 與 Yomi 差在哪？</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">兩者都是 LINE MCP server，但連接的對象不同：官方 Bot MCP server 透過 Messaging API 操作 LINE Official Account；Yomi 以次要裝置登入你自己的個人 LINE 帳號。</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">快速結論：</strong> 經營 LINE Official Account 並使用 Messaging API 時選官方 Bot MCP；要讓本機 AI agent 讀取、搜尋、回覆你既有個人 LINE 對話時選 Yomi。
+        </div>
+      </section>
+
+      <section id="compare" class="border-y border-line bg-paper2">
+        <div class="guide-section guide-section--wide mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-20">
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-4">COMPARISON</p>
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-10">官方 Bot MCP 與 Yomi 的差異</h2>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card">
+            <table class="guide-table w-full min-w-[760px] border-collapse text-left">
+              <thead class="font-mono text-[12px] tracking-[0.06em]">
+                <tr><th class="p-5 border-b border-line">面向</th><th class="p-5 border-b border-line">LINE 官方 Bot MCP</th><th class="p-5 border-b border-line">Yomi</th><th class="p-5 border-b border-line">實際影響</th></tr>
+              </thead>
+              <tbody class="font-sans text-[14px] leading-[1.75] text-sub">
+                <tr><th class="p-5 border-b border-line text-ink">LINE 帳號</th><td class="p-5 border-b border-line">LINE Official Account（機器人）</td><td class="p-5 border-b border-line">你自己的個人 LINE 帳號</td><td class="p-5 border-b border-line">Bot MCP 無法讀取既有的個人聊天；Yomi 讀取你原本就有的對話。</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">連接方式</th><td class="p-5 border-b border-line">Messaging API，搭配 channel access token 與 webhook</td><td class="p-5 border-b border-line">以次要裝置登入；Yomi 直接處理 LINE 協定</td><td class="p-5 border-b border-line">Yomi 不需要 Bot 帳號、channel token 或 webhook。</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">AI client</th><td class="p-5 border-b border-line">連到機器人工具鏈的 MCP client</td><td class="p-5 border-b border-line">本機 MCP client，如 Claude Desktop、Claude Code、Cursor 或 Codex</td><td class="p-5 border-b border-line">Yomi 在你自己的電腦執行，透過 stdio 提供 52 個 MCP 工具。</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">訊息加密</th><td class="p-5 border-b border-line">透過 Messaging API 處理訊息</td><td class="p-5 border-b border-line">Letter Sealing（E2EE）在你的裝置上解密</td><td class="p-5 border-b border-line">Yomi 將解密與搜尋索引留在本機。</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">歷史記錄</th><td class="p-5 border-b border-line">API 送給機器人的事件</td><td class="p-5 border-b border-line">次要裝置可看到的對話；較舊的一對一歷史可能缺少</td><td class="p-5 border-b border-line">Yomi 明確回報缺少解密材料，不捏造內容。</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">帳號風險</th><td class="p-5 border-b border-line">受 LINE Official Account 與 Messaging API 政策規範</td><td class="p-5 border-b border-line">非官方；額外用戶端可能違反 LINE 服務條款</td><td class="p-5 border-b border-line">請只用於自己的帳號並自行評估風險。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">LINE 官方 Bot MCP 適合什麼</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE 官方 Bot MCP server 圍繞 LINE Official Account 與 Messaging API 設計，讓 AI agent 操作品牌或服務機器人：回覆、推播、圖文選單，以及對加入 Official Account 的使用者廣播。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">這個模式非常適合客服、通知與機器人流程，但它不會連接你個人 LINE App 裡的聊天，因為那些對話不會透過 Messaging API 傳送。</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Yomi 適合什麼</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi 是開源的個人 LINE MCP server，以次要裝置登入你自己的帳號，直接處理 LINE 協定與 Letter Sealing（E2EE）訊息，並透過 52 個 MCP 工具把你既有的對話提供給本機 AI agent。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">有了 Yomi，agent 可以摘要未讀對話、跨聊天搜尋、讀取與傳送加密媒體、處理已讀回條與回應，並查看訊息前後的脈絡。搜尋索引與解密都留在你的電腦上。</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">各自適合的情況</h2>
+          <ul class="guide-list font-sans text-[16px] leading-[2] text-sub mb-14">
+            <li>需要 LINE Official Account、客服自動化或 Messaging API 廣播通知時，選官方 LINE Bot MCP。</li>
+            <li>希望 AI agent 在自己電腦上處理既有個人 LINE 對話時，選 Yomi。</li>
+            <li>只有必須直接操作 LINE 桌面 App 時才考慮桌面 UI 自動化；它依賴視窗狀態，比明確的 MCP 工具介面脆弱。</li>
+            <li>兩者可以並用：官方帳號機器人用於業務，Yomi 用於個人帳號。</li>
+          </ul>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">限制與風險</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi 是獨立的非官方專案，與 LINE 沒有關聯或背書。使用額外用戶端可能違反 LINE 服務條款，並帶來限流或帳號停權風險。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE 不一定會把較舊的一對一歷史或已輪替的群組加密金鑰提供給次要裝置。Yomi 會明確回報 missing_decrypt_material 錯誤，不會捏造佔位內容。</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">常見問題</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>LINE 官方 Bot MCP 能讀取我的個人 LINE 聊天嗎？</summary>
+            <p>不能。官方 Bot MCP 透過 Messaging API 操作 LINE Official Account，你既有的個人聊天不屬於那個通道。</p>
+          </details>
+          <details>
+            <summary>Yomi 需要 LINE Official Account 或機器人嗎？</summary>
+            <p>不需要。Yomi 以次要裝置登入你自己的 LINE 帳號，不需建立 Bot 帳號、channel access token 或 webhook。</p>
+          </details>
+          <details>
+            <summary>可以同時使用官方 Bot MCP 與 Yomi 嗎？</summary>
+            <p>可以。兩者連接不同帳號：Bot MCP 對應 LINE Official Account，Yomi 對應你的個人 LINE 帳號。</p>
+          </details>
+          <details>
+            <summary>只想讀取個人未讀訊息，該選哪一個？</summary>
+            <p>選 Yomi。官方 Bot MCP 看不到個人聊天；Yomi 會把你個人帳號的未讀對話、訊息搜尋與回覆提供給本機 MCP client。</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把你的個人 LINE 接上 AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可執行 npm 套件。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">下載最新版本 →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">在 GitHub 檢視 ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">讀懂你的 LINE，也讀懂脈絡。</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/zh-tw/" class="hover:text-accent">產品首頁</a> · <a href="/yomi/line-bot-mcp-vs-yomi/" class="hover:text-accent" data-locale-target="en">English</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

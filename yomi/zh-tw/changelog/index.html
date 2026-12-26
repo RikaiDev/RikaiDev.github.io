@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-page-language-mode="route" data-locale="zh-Hant-TW" data-locale-alternate="/yomi/changelog/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yomi 更新紀錄 — LINE MCP Server 版本歷史</title>
+  <meta name="description" content="Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.32 回溯至 v0.7.27，包含功能、修正、效能與重構。">
+  <meta name="keywords" content="Yomi 更新紀錄, Yomi releases, LINE MCP server 更新, @rikaidev/yomi 版本">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/zh-tw/changelog/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/changelog/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/changelog/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/changelog/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Yomi 更新紀錄 — 版本歷史">
+  <meta property="og:description" content="個人 LINE MCP server 從 v0.7.32 回溯至 v0.7.27 的版本歷史。">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/changelog/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi 更新紀錄">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi 更新紀錄 — 版本歷史">
+  <meta name="twitter:description" content="Yomi 近期版本、修正與效能工作。">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta name="twitter:image:alt" content="Yomi 更新紀錄 — 版本歷史">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/changelog/#article",
+        "headline": "Yomi 更新紀錄 — LINE MCP Server 版本歷史",
+        "description": "Yomi 個人 LINE MCP server 的版本更新紀錄：從 v0.7.32 回溯至 v0.7.27，包含功能、修正、效能與重構。",
+        "inLanguage": "zh-Hant-TW",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/zh-tw/changelog/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "更新紀錄",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/changelog/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="zh-Hant-TW">
+    <a href="/yomi/zh-tw/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi 產品首頁">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="主要導覽">
+      <span class="rk-controls" role="group" aria-label="網站控制" data-language-href="/yomi/changelog/" data-language-label="English" data-language-locale="en"></span>
+      <a href="/yomi/zh-tw/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/" class="hidden sm:inline hover:text-ink">安裝</a>
+      <a href="/yomi/zh-tw/" class="rk-wide-nav hover:text-ink">產品首頁</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="開啟導覽選單" data-label-open="開啟導覽選單" data-label-close="關閉導覽選單"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="手機導覽" data-menu-title="Yomi 使用指南" data-menu-note="個人 LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="顯示控制" data-theme-only></span>
+      <a href="/yomi/zh-tw/line-mcp/">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/">安裝</a>
+      <a href="/yomi/zh-tw/tools/">工具</a>
+      <a href="/yomi/zh-tw/">產品首頁</a>
+      <a href="/yomi/changelog/" hreflang="en" data-locale-target="en">English</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="麵包屑">
+          <a href="/">RikaiDev</a> / <a href="/yomi/zh-tw/">Yomi</a> / 更新紀錄
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">CHANGELOG · RELEASE HISTORY</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">Yomi 的版本更新</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">每次發佈同步提供 npm 套件、GitHub release 與 Claude Desktop 套件。本頁整理近期版本說明，最新版本請見 GitHub。</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">最新版本：</strong> v0.7.32（2026-12-26）：依同步修訂版快取 box、square 與聯絡人查詢，並收緊 hooks 檢查。
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">近期版本</h2>
+          <ol class="changelog">
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.32</span> <time datetime="2026-12-26">2026-12-26</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.32">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.31...v0.7.32">比較變更</a></div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>hooks：只檢查已暫存新增的列，改用一次 rg 掃描（bbd086a）</li></ul>
+            </div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">效能</p>
+              <ul><li>core：依同步修訂版快取 box、square 與聯絡人查詢（0d15705）</li></ul>
+            </div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">重構</p>
+              <ul><li>core：單一所有者查詢、daemon bridge 與 one-owner guard（00977b3）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.31</span> <time datetime="2026-12-25">2026-12-25</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.31">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.30...v0.7.31">比較變更</a></div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">功能</p>
+              <ul><li>mcp：list_conversations 加入最後訊息時間（5b58280）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.30</span> <time datetime="2026-12-23">2026-12-23</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.30">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.29...v0.7.30">比較變更</a></div>
+            <p class="changelog__summary">背景服務不再每隔幾分鐘或每次 Mac 喚醒時自行重啟。</p>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>daemon：停止背景服務自行重啟（c87856e）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.29</span> <time datetime="2026-12-22">2026-12-22</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.29">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.28...v0.7.29">比較變更</a></div>
+            <p class="changelog__summary">Mac App 跟隨你的語言、在每個頁面都保留聊天列表，並能把 Yomi 加入 Codex，同時不改動工具的其他設定。感謝 trave。</p>
+            <div class="changelog__group">
+              <p class="changelog__group-label">功能</p>
+              <ul><li>desktop：Mac App 統一頁框與控制項（e12800c）</li><li>desktop：未選擇語言時以系統語言啟動（f3008c0）</li></ul>
+            </div>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>mcp：新增 Yomi 時保留工具的其他設定，並能連到 Codex（838b9a9）</li><li>desktop：時間標籤與權限提示依 UI 語言顯示（f7e3a4c）</li><li>desktop：翻譯原本硬編碼的中文字串（e073809）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.28</span> <time datetime="2026-12-22">2026-12-22</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.28">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.27...v0.7.28">比較變更</a></div>
+            <p class="changelog__summary">登入不再輸出 token 與金鑰，收到的回覆也會標明它在回覆哪一則訊息。感謝 trave 與 pakapolch。</p>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>messages：回報收到的回覆是在回覆哪一則訊息（f942f38）</li><li>login：不再把登入回覆位元組印到剩餘輸出（898a49f）</li><li>login：停止把原始登入回覆輸出到 stderr（80b6fe1）</li></ul>
+            </div>
+          </li>
+          <li class="changelog__entry">
+            <div class="changelog__meta"><span class="changelog__version">v0.7.27</span> <time datetime="2026-12-22">2026-12-22</time> <a class="guide-link" href="https://github.com/RikaiDev/yomi/releases/tag/v0.7.27">版本發佈</a> <a class="guide-link" href="https://github.com/RikaiDev/yomi/compare/v0.7.26...v0.7.27">比較變更</a></div>
+            <p class="changelog__summary">daemon 在索引訊息時不再於迴圈中重啟。</p>
+            <div class="changelog__group">
+              <p class="changelog__group-label">修正</p>
+              <ul><li>search：把 embedding 模型移到 server 程序外執行（bb83d5c）</li></ul>
+            </div>
+          </li>
+          </ol>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把你的個人 LINE 接上 AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可執行 npm 套件。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">下載最新版本 →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">在 GitHub 檢視 ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">讀懂你的 LINE，也讀懂脈絡。</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/zh-tw/" class="hover:text-accent">產品首頁</a> · <a href="/yomi/changelog/" class="hover:text-accent" data-locale-target="en">English</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

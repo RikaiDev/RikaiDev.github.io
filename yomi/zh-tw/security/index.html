@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-page-language-mode="route" data-locale="zh-Hant-TW" data-locale-alternate="/yomi/security/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yomi 安全性與 E2EE — LINE 資料如何留在本機</title>
+  <meta name="description" content="Yomi 如何處理 LINE Letter Sealing（E2EE）、裝置端解密、本機 SQLite 搜尋索引、憑證儲存與對話層級隱私排除清單。">
+  <meta name="keywords" content="Yomi 安全性, LINE E2EE, Letter Sealing, local-first MCP server, LINE 隱私, 裝置端解密">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/zh-tw/security/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/security/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/security/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/security/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Yomi 安全性與 E2EE — 你的 LINE 資料留在本機">
+  <meta property="og:description" content="Letter Sealing 解密、本機 SQLite 搜尋索引與對話層級隱私控制。">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/security/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi 安全性與 E2EE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi 安全性與 E2EE">
+  <meta name="twitter:description" content="本機解密、本機搜尋索引與對話層級隱私控制。">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta name="twitter:image:alt" content="Yomi 安全性與 E2EE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/security/#article",
+        "headline": "Yomi 安全性與 E2EE — LINE 資料如何留在本機",
+        "description": "Yomi 如何處理 LINE Letter Sealing（E2EE）、裝置端解密、本機 SQLite 搜尋索引、憑證儲存與對話層級隱私排除清單。",
+        "inLanguage": "zh-Hant-TW",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/zh-tw/security/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "安全性",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/security/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/security/#faq",
+        "inLanguage": "zh-Hant-TW",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Yomi 會把 LINE 訊息送到雲端嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不會。Yomi 在你的裝置上解密訊息與媒體，搜尋索引也留在本機。它會與 LINE 通訊以存取帳號；唯一可能連到第三方的動作是從 HuggingFace 下載 embedding 模型權重，不包含 LINE 內容。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Yomi 把憑證存在哪裡？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "存在平台提供的憑證存放區（macOS 為 Keychain），並有本機 JSON 備援。logout 會在伺服器端撤銷工作階段並清除儲存的憑證。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "可以排除某個對話不被本機索引嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。exclude_chats 會把對話加入隱私排除清單並刪除已索引的本機資料；list_excluded_chats 與 get_scope_policy 會顯示目前政策。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "為什麼有些訊息無法解密？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "次要裝置可能拿不到較舊的一對一歷史或已輪替的群組加密金鑰。Yomi 會回傳明確的 missing_decrypt_material 錯誤，不會捏造內容。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Yomi 是官方專案嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不是。Yomi 是獨立的開源專案，與 LINE 沒有關聯或背書。使用它可能違反 LINE 服務條款。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="zh-Hant-TW">
+    <a href="/yomi/zh-tw/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi 產品首頁">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="主要導覽">
+      <span class="rk-controls" role="group" aria-label="網站控制" data-language-href="/yomi/security/" data-language-label="English" data-language-locale="en"></span>
+      <a href="/yomi/zh-tw/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/" class="hidden sm:inline hover:text-ink">安裝</a>
+      <a href="/yomi/zh-tw/" class="rk-wide-nav hover:text-ink">產品首頁</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="開啟導覽選單" data-label-open="開啟導覽選單" data-label-close="關閉導覽選單"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="手機導覽" data-menu-title="Yomi 使用指南" data-menu-note="個人 LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="顯示控制" data-theme-only></span>
+      <a href="/yomi/zh-tw/line-mcp/">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/">安裝</a>
+      <a href="/yomi/zh-tw/tools/">工具</a>
+      <a href="/yomi/zh-tw/">產品首頁</a>
+      <a href="/yomi/security/" hreflang="en" data-locale-target="en">English</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="麵包屑">
+          <a href="/">RikaiDev</a> / <a href="/yomi/zh-tw/">Yomi</a> / 安全性
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">SECURITY · LOCAL-FIRST · E2EE</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">你的 LINE 訊息在裝置上解密</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Yomi 採 local-first 設計：以次要裝置登入你自己的 LINE 帳號，在電腦上解密 Letter Sealing 訊息，並寫入留在本機磁碟的 SQLite 資料庫。</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">快速結論：</strong> 訊息與媒體都在本機解密與索引。Yomi 會與 LINE 通訊以存取帳號；唯一非 LINE 的連線是選擇性下載 embedding 模型權重，不包含任何訊息內容。
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">什麼留在你的電腦上</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi 在你的裝置上解密 LINE Letter Sealing（E2EE）訊息與媒體，並把跨對話搜尋索引存放在本機 SQLite 檔案（data/search-index.db）。資料庫已列入 gitignore，Yomi 不會上傳它。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">憑證儲存在平台提供的憑證存放區（macOS 為 Keychain），並有本機 JSON 備援。Session token、refresh token、憑證與 E2EE keychain 只用來從你的機器與 LINE 通訊。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">多個 MCP client 連線時，Yomi 會透過 Unix socket 或 Windows named pipe 共用一個本機 daemon，避免開啟重複的 LINE 工作階段。</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">解密如何運作</h2>
+          <div class="guide-steps grid md:grid-cols-2 gap-px bg-line border border-line mb-14">
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">01 · SECONDARY DEVICE</p><h3 class="font-serif text-[21px] mb-3">使用自己的帳號登入</h3><p class="text-sub leading-[1.8]">Yomi 以次要裝置登入（也可選擇 primary）。它不會建立或輪替 LINE 群組金鑰。</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">02 · LETTER SEALING</p><h3 class="font-serif text-[21px] mb-3">在本機解密 E2EE</h3><p class="text-sub leading-[1.8]">一對一與群組訊息以配對時同步的金鑰在你的裝置上解密；媒體也透過同一帳號 keychain 解密。</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">03 · HONEST ERRORS</p><h3 class="font-serif text-[21px] mb-3">缺金鑰就明確回報</h3><p class="text-sub leading-[1.8]">當 LINE 未提供較舊的金鑰週期或舊的一對一歷史，Yomi 回傳明確的 missing_decrypt_material 錯誤，不會捏造佔位內容。</p></div>
+            <div class="bg-card p-7"><p class="font-mono text-accent text-[12px] mb-3">04 · LOCAL INDEX</p><h3 class="font-serif text-[21px] mb-3">不經雲端完成搜尋</h3><p class="text-sub leading-[1.8]">搜尋使用 SQLite FTS5 關鍵字排序與可選的本機 embedding。沒有任何資料離開你的機器，查詢在你的 CPU 上執行。</p></div>
+          </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">LINE 之外唯一的網路連線</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">第一次語意搜尋或索引時，可能會從 HuggingFace 下載 embedding 模型 onnx-community/embeddinggemma-2-ONNX（約 90 MB）並快取在本機。下載的只有模型權重，不含訊息內容與 LINE 資料。之後搜尋可離線執行，推論會在機器閒置時於獨立程序於本機執行。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">若需要氣隙環境，可在第一次搜尋前預先放入 transformers.js 快取，或只使用關鍵字搜尋。</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">對話層級的隱私控制</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi 預設會在本機索引對話，讓搜尋能跨聊天使用。你可以用 exclude_chats 排除任何對話：被排除的對話會跳過收集與搜尋，且已索引的本機資料會被刪除。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">include_chats 會重新允許未來擷取該對話，但不會恢復已清除的資料。list_excluded_chats 顯示目前的排除清單，get_scope_policy 則回傳資料擷取政策，且不需 LINE 登入。</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">使用前必須知道的限制與風險</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi 是非官方專案，與 LINE 沒有關聯。使用額外用戶端可能違反 LINE 服務條款，並帶來限流或帳號停權風險。請只用於自己的帳號。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE 不一定會把較舊的一對一歷史或已輪替的群組加密金鑰提供給次要裝置。Yomi 會回報缺少解密材料，不會捏造內容。</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">完整的資料擷取揭露請閱讀 repository 中的 PRIVACY.md，並呼叫 get_scope_policy。</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">常見問題</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>Yomi 會把 LINE 訊息送到雲端嗎？</summary>
+            <p>不會。Yomi 在你的裝置上解密訊息與媒體，搜尋索引也留在本機。它會與 LINE 通訊以存取帳號；唯一可能連到第三方的動作是從 HuggingFace 下載 embedding 模型權重，不包含 LINE 內容。</p>
+          </details>
+          <details>
+            <summary>Yomi 把憑證存在哪裡？</summary>
+            <p>存在平台提供的憑證存放區（macOS 為 Keychain），並有本機 JSON 備援。logout 會在伺服器端撤銷工作階段並清除儲存的憑證。</p>
+          </details>
+          <details>
+            <summary>可以排除某個對話不被本機索引嗎？</summary>
+            <p>可以。exclude_chats 會把對話加入隱私排除清單並刪除已索引的本機資料；list_excluded_chats 與 get_scope_policy 會顯示目前政策。</p>
+          </details>
+          <details>
+            <summary>為什麼有些訊息無法解密？</summary>
+            <p>次要裝置可能拿不到較舊的一對一歷史或已輪替的群組加密金鑰。Yomi 會回傳明確的 missing_decrypt_material 錯誤，不會捏造內容。</p>
+          </details>
+          <details>
+            <summary>Yomi 是官方專案嗎？</summary>
+            <p>不是。Yomi 是獨立的開源專案，與 LINE 沒有關聯或背書。使用它可能違反 LINE 服務條款。</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把你的個人 LINE 接上 AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可執行 npm 套件。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">下載最新版本 →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">在 GitHub 檢視 ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">讀懂你的 LINE，也讀懂脈絡。</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/zh-tw/" class="hover:text-accent">產品首頁</a> · <a href="/yomi/security/" class="hover:text-accent" data-locale-target="en">English</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

@@ -11,6 +11,7 @@ on:
       - 'assets/ui.js'
       - 'assets/yomi-release.js'
       - 'scripts/*yomi*.mjs'
+      - 'scripts/sources/**'
       - '.github/workflows/yomi-site-audit.yml'
   pull_request:
     paths:
@@ -22,6 +23,7 @@ on:
       - 'assets/ui.js'
       - 'assets/yomi-release.js'
       - 'scripts/*yomi*.mjs'
+      - 'scripts/sources/**'
       - '.github/workflows/yomi-site-audit.yml'
 
 permissions:
@@ -39,5 +41,7 @@ jobs:
         run: node scripts/sync-yomi-shell.mjs --check
       - name: Verify localized home is current
         run: node scripts/sync-yomi-home-locale.mjs --check
+      - name: Verify cluster pages are current
+        run: node scripts/sync-yomi-clusters.mjs --check
       - name: Audit page architecture
         run: node scripts/audit-yomi-site.mjs

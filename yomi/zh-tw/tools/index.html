@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-page-language-mode="route" data-locale="zh-Hant-TW" data-locale-alternate="/yomi/tools/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yomi MCP 工具參考 — 52 個 LINE 工具完整列表</title>
+  <meta name="description" content="Yomi 全部 52 個 MCP 工具參考：讀取未讀 LINE 對話、搜尋訊息、傳送加密媒體、管理聯絡人與群組、風格規則與人物記憶。">
+  <meta name="keywords" content="Yomi MCP 工具, LINE MCP server 工具, MCP 工具列表, search_messages, get_unread_digest, LINE AI agent">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/zh-tw/tools/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/tools/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/tools/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/tools/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="Yomi MCP 工具參考 — 52 個 LINE 工具">
+  <meta property="og:description" content="52 個 Yomi MCP 工具，依工作階段、讀取、傳送、聯絡人、搜尋與風格記憶分組。">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/tools/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi MCP 工具參考">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yomi MCP 工具參考 — 52 個工具">
+  <meta name="twitter:description" content="工作階段、讀取、傳送、聯絡人、搜尋與風格工具一次看完。">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta name="twitter:image:alt" content="Yomi MCP 工具參考 — 52 個工具">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/tools/#article",
+        "headline": "Yomi MCP 工具參考 — 52 個 LINE 工具完整列表",
+        "description": "Yomi 全部 52 個 MCP 工具參考：讀取未讀 LINE 對話、搜尋訊息、傳送加密媒體、管理聯絡人與群組、風格規則與人物記憶。",
+        "inLanguage": "zh-Hant-TW",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/zh-tw/tools/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "工具參考",
+            "item": "https://rikaidev.github.io/yomi/zh-tw/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/tools/#faq",
+        "inLanguage": "zh-Hant-TW",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Yomi 提供多少個工具？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yomi 提供 52 個 MCP 工具，分為六組：工作階段、讀取與洞察、傳送與回應、聯絡人與群組、搜尋與隱私範圍、風格與人物記憶。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "這些工具是透過 LINE 還是在本機執行？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "讀取與傳送工具會透過你已登入的工作階段與 LINE 通訊。搜尋、範圍與隱私工具則操作 Yomi 的本機 SQLite 資料庫；get_scope_policy 不需 LINE 登入即可使用。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "工具結果使用什麼格式？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "大量讀取結果使用 TOON 以減少 token；小型狀態與寫入結果回傳精簡 JSON，錯誤則為純文字。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "傳送類工具會真的改變 LINE 內容嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "會。傳送、編輯、回應與群組工具會立即在 LINE 生效。請透過你的 client 權限模型決定 agent 可以呼叫哪些工具。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="zh-Hant-TW">
+    <a href="/yomi/zh-tw/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi 產品首頁">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="主要導覽">
+      <span class="rk-controls" role="group" aria-label="網站控制" data-language-href="/yomi/tools/" data-language-label="English" data-language-locale="en"></span>
+      <a href="/yomi/zh-tw/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/" class="hidden sm:inline hover:text-ink">安裝</a>
+      <a href="/yomi/zh-tw/" class="rk-wide-nav hover:text-ink">產品首頁</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="開啟導覽選單" data-label-open="開啟導覽選單" data-label-close="關閉導覽選單"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="手機導覽" data-menu-title="Yomi 使用指南" data-menu-note="個人 LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="顯示控制" data-theme-only></span>
+      <a href="/yomi/zh-tw/line-mcp/">LINE MCP 指南</a>
+      <a href="/yomi/zh-tw/install/">安裝</a>
+      <a href="/yomi/zh-tw/tools/">工具</a>
+      <a href="/yomi/zh-tw/">產品首頁</a>
+      <a href="/yomi/tools/" hreflang="en" data-locale-target="en">English</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="麵包屑">
+          <a href="/">RikaiDev</a> / <a href="/yomi/zh-tw/">Yomi</a> / 工具參考
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">REFERENCE · 52 MCP TOOLS</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">Yomi 提供給 AI agent 的 52 個 MCP 工具</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Yomi 提供明確、具型的 MCP 工具介面，而不是模擬畫面操作。大量讀取結果以 TOON 壓縮，小型狀態與寫入結果回傳精簡 JSON。</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">快速結論：</strong> Yomi 提供 52 個 MCP 工具，分為六組：工作階段、讀取與洞察、傳送與回應、聯絡人與群組、搜尋與隱私範圍、風格與人物記憶。
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">各組工具參考</h2>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">工作階段 · 3 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">在自己的帳號上登入，並乾淨地結束工作階段。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>login</code></th><td>以裝置槽（primary 或 secondary）與方式（phone、email 或 qr）登入 LINE。預設為 secondary，可與官方桌面 App 並存。</td></tr>
+                  <tr><th><code>login_complete</code></th><td>完成 login 開始的登入流程，傳遞 PIN 並在手機上完成核准。</td></tr>
+                  <tr><th><code>logout</code></th><td>在伺服器端撤銷目前的 LINE 工作階段，並清除本機儲存的憑證。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">讀取與洞察 · 7 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">在本機讀取對話、媒體，以及需要你處理的事項。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>list_conversations</code></th><td>列出聊天、群組與 room，包含未讀數、最後訊息預覽與最後訊息時間。</td></tr>
+                  <tr><th><code>get_chat_messages</code></th><td>讀取單一對話，支援 E2EE 解密、以 before 分頁，並在存在時附上 mention 資訊。</td></tr>
+                  <tr><th><code>get_unread_digest</code></th><td>取得未讀對話與近期已解密訊息，不會把任何訊息標為已讀。</td></tr>
+                  <tr><th><code>get_message_media</code></th><td>下載並解密任何可下載類型的媒體訊息：圖片、影片、音訊或檔案。</td></tr>
+                  <tr><th><code>get_message_image</code></th><td>下載並解密圖片訊息；僅限圖片的舊別名。</td></tr>
+                  <tr><th><code>get_action_items</code></th><td>分析各對話中接下來較可能需要誰採取行動（球在你或對方手上）。</td></tr>
+                  <tr><th><code>get_insight</code></th><td>彙整本機脈絡摘要：各對話回覆節奏、正在等你回覆的對話與連接器。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">傳送與回應 · 15 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">真實的寫入動作，每次呼叫都會立即在 LINE 生效。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>send_message</code></th><td>立即傳送 E2EE 文字訊息；選填 mentions 會建立真正的 LINE 標註。</td></tr>
+                  <tr><th><code>send_image</code></th><td>加密、上傳並傳送 E2EE 圖片到一對一、群組或 room。</td></tr>
+                  <tr><th><code>send_file</code></th><td>以相同的加密、上傳、傳送流程傳送任意類型的 E2EE 檔案。</td></tr>
+                  <tr><th><code>send_audio</code></th><td>從檔案路徑或音訊來源傳送 E2EE 音訊訊息。</td></tr>
+                  <tr><th><code>send_video</code></th><td>以 LINE 分段影片加密傳送 E2EE 影片，讓對方原生播放。</td></tr>
+                  <tr><th><code>send_location</code></th><td>傳送地圖座標，包含緯度、經度與選填的地名和地址。</td></tr>
+                  <tr><th><code>send_contact</code></th><td>分享可點擊的 LINE 聯絡人名片（contact MID）。</td></tr>
+                  <tr><th><code>send_sticker</code></th><td>傳送帳號擁有的貼圖包中的貼圖。</td></tr>
+                  <tr><th><code>list_stickers</code></th><td>列出此 LINE 帳號擁有且可傳送的貼圖包。</td></tr>
+                  <tr><th><code>search_stickers</code></th><td>以標題搜尋擁有的貼圖包，並展開為個別貼圖 id。</td></tr>
+                  <tr><th><code>preview_sticker</code></th><td>從公開貼圖 CDN 顯示貼圖預覽，傳送前先確認。</td></tr>
+                  <tr><th><code>mark_read</code></th><td>傳送 LINE 已讀回條，可指定到某則訊息或最新訊息。</td></tr>
+                  <tr><th><code>react_message</code></th><td>對訊息加上回應（LIKE、LOVE、LAUGH、SURPRISE、SAD、ANGRY）。</td></tr>
+                  <tr><th><code>cancel_reaction</code></th><td>移除此帳號對訊息加上的回應。</td></tr>
+                  <tr><th><code>unsend_message</code></th><td>收回自己的一則訊息（對所有人）；無法復原。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">聯絡人與群組 · 14 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">查詢人物、管理好友，以及操作群組與 room。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>find_contact</code></th><td>以顯示名稱子字串尋找 LINE 好友，並回傳 MID。</td></tr>
+                  <tr><th><code>search_contact</code></th><td>以 LINE ID、電話號碼或邀請票券進行唯讀查詢。</td></tr>
+                  <tr><th><code>add_contact</code></th><td>以 MID、LINE ID 或電話號碼把人加入 LINE 好友。</td></tr>
+                  <tr><th><code>list_contacts</code></th><td>列出完整 LINE 好友名單，包含 MID 與顯示名稱。</td></tr>
+                  <tr><th><code>get_group_members</code></th><td>列出單一群組的成員，包含 MID 與顯示名稱。</td></tr>
+                  <tr><th><code>rename_group</code></th><td>重新命名群組或 room；新名稱對所有成員可見。</td></tr>
+                  <tr><th><code>invite_member</code></th><td>邀請成員加入群組；受邀者必須接受才會加入。</td></tr>
+                  <tr><th><code>kick_member</code></th><td>把成員移出群組；對方會立即失去存取權。</td></tr>
+                  <tr><th><code>leave_group</code></th><td>讓此帳號離開群組，並失去該群組歷史的存取權。</td></tr>
+                  <tr><th><code>create_group</code></th><td>以指定成員建立新的群組或 room，不會傳送訊息。</td></tr>
+                  <tr><th><code>add_friend</code></th><td>以 MID 把人物加入 LINE 好友。</td></tr>
+                  <tr><th><code>block_contact</code></th><td>封鎖聯絡人，對方無法再傳訊息給你。</td></tr>
+                  <tr><th><code>unblock_contact</code></th><td>解除封鎖先前封鎖的聯絡人。</td></tr>
+                  <tr><th><code>accept_invitation</code></th><td>接受群組或聊天邀請並加入聊天。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">搜尋與隱私範圍 · 6 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">在已索引訊息上本機搜尋，並控制哪些內容會被索引。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>search_messages</code></th><td>以 FTS5 關鍵字與語意混合排序搜尋已索引訊息，並回報實際使用模式。</td></tr>
+                  <tr><th><code>collect_messages</code></th><td>將近期訊息索引到本機 SQLite 資料庫，embedding 於背景補上。</td></tr>
+                  <tr><th><code>exclude_chats</code></th><td>把對話加入隱私排除清單，並清除已索引的本機資料。</td></tr>
+                  <tr><th><code>include_chats</code></th><td>把對話移出排除清單；已刪除的本機資料不會恢復。</td></tr>
+                  <tr><th><code>list_excluded_chats</code></th><td>列出目前位於隱私排除清單中的對話。</td></tr>
+                  <tr><th><code>get_scope_policy</code></th><td>回傳資料擷取隱私政策與排除的對話；不需 LINE 登入即可使用。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="tools-group">
+          <h3 class="font-serif text-[24px] mb-2">風格與人物記憶 · 7 個工具</h3>
+          <p class="font-sans text-[15px] leading-[1.8] text-sub mb-4">量化寫作風格、明確規則，以及附帶證據的人物筆記。</p>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card mb-10">
+            <table class="tools-table">
+              <thead><tr><th>工具</th><th>功能</th></tr></thead>
+              <tbody>
+                  <tr><th><code>get_style_profile</code></th><td>回傳量化寫作統計、已儲存的風格規則，以及對話中觀察到的詞彙。</td></tr>
+                  <tr><th><code>get_style_evidence</code></th><td>顯示作為風格規則證據的本人訊息原文。</td></tr>
+                  <tr><th><code>add_style_rule</code></th><td>以本人句子作為證據，儲存寫作規則與適用範圍。</td></tr>
+                  <tr><th><code>get_style_rules</code></th><td>列出生效中的風格規則，可選擇包含已被取代的規則。</td></tr>
+                  <tr><th><code>get_persona_graph</code></th><td>回傳對話中與各人物相處時的稱呼方式與工作模式圖譜。</td></tr>
+                  <tr><th><code>add_persona_fact</code></th><td>依人物證據記錄對某人的結論。</td></tr>
+                  <tr><th><code>get_persona_evidence</code></th><td>直接讀取已保存的人物證據：稱呼方式、交付的工作與支持訊息。</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">常見問題</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>Yomi 提供多少個工具？</summary>
+            <p>Yomi 提供 52 個 MCP 工具，分為六組：工作階段、讀取與洞察、傳送與回應、聯絡人與群組、搜尋與隱私範圍、風格與人物記憶。</p>
+          </details>
+          <details>
+            <summary>這些工具是透過 LINE 還是在本機執行？</summary>
+            <p>讀取與傳送工具會透過你已登入的工作階段與 LINE 通訊。搜尋、範圍與隱私工具則操作 Yomi 的本機 SQLite 資料庫；get_scope_policy 不需 LINE 登入即可使用。</p>
+          </details>
+          <details>
+            <summary>工具結果使用什麼格式？</summary>
+            <p>大量讀取結果使用 TOON 以減少 token；小型狀態與寫入結果回傳精簡 JSON，錯誤則為純文字。</p>
+          </details>
+          <details>
+            <summary>傳送類工具會真的改變 LINE 內容嗎？</summary>
+            <p>會。傳送、編輯、回應與群組工具會立即在 LINE 生效。請透過你的 client 權限模型決定 agent 可以呼叫哪些工具。</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把你的個人 LINE 接上 AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可執行 npm 套件。</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">下載最新版本 →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">在 GitHub 檢視 ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">讀懂你的 LINE，也讀懂脈絡。</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/zh-tw/" class="hover:text-accent">產品首頁</a> · <a href="/yomi/tools/" class="hover:text-accent" data-locale-target="en">English</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>

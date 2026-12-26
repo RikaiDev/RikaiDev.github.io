@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-page-language-mode="route" data-locale="en" data-locale-autodetect data-locale-alternate="/yomi/zh-tw/line-bot-mcp-vs-yomi/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINE Bot MCP vs Yomi — Which LINE MCP Server Fits Your Account?</title>
+  <meta name="description" content="Compare LINE official Bot MCP server with Yomi. The official Bot MCP works with LINE Official Accounts and the Messaging API; Yomi works with your own personal LINE account.">
+  <meta name="keywords" content="LINE Bot MCP, LINE MCP server, LINE Official Account, Yomi, personal LINE, Messaging API, LINE AI agent">
+  <meta name="author" content="RikaiDev">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/line-bot-mcp-vs-yomi/">
+  <link rel="alternate" hreflang="x-default" href="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="RikaiDev">
+  <meta property="og:title" content="LINE Bot MCP vs Yomi — which fits your account?">
+  <meta property="og:description" content="The official LINE Bot MCP works with LINE Official Accounts. Yomi connects your own personal LINE account to a local AI agent.">
+  <meta property="og:url" content="https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LINE Bot MCP vs Yomi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LINE Bot MCP vs Yomi — which fits your account?">
+  <meta name="twitter:description" content="Official Bot MCP for Official Accounts; Yomi for your personal LINE chats.">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="LINE Bot MCP vs Yomi — which fits your account?">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/#article",
+        "headline": "LINE Bot MCP vs Yomi: Which LINE MCP Server Fits Your Account?",
+        "description": "Compare LINE official Bot MCP server with Yomi. The official Bot MCP works with LINE Official Accounts and the Messaging API; Yomi works with your own personal LINE account.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "mainEntityOfPage": "https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/",
+        "author": {
+          "@type": "Organization",
+          "name": "RikaiDev",
+          "url": "https://rikaidev.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RikaiDev",
+            "item": "https://rikaidev.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Yomi",
+            "item": "https://rikaidev.github.io/yomi/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "LINE Bot MCP vs Yomi",
+            "item": "https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/line-bot-mcp-vs-yomi/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can the official LINE Bot MCP read my personal LINE chats?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The official Bot MCP works with LINE Official Accounts through the Messaging API. Your existing personal chats are not part of that channel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Yomi need a LINE Official Account or a bot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Yomi logs in as a secondary device on your own LINE account. There is no bot account, channel access token, or webhook to create."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the official Bot MCP and Yomi at the same time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. They connect to different accounts: the Bot MCP works with a LINE Official Account, and Yomi works with your personal LINE account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which one should I choose for reading unread personal messages?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yomi. The official Bot MCP does not see personal chats; Yomi exposes unread conversations, message search, and replies from your own account to your local MCP client."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/zen-kaku-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261226-1">
+  <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-2">
+  <!-- YOMI_PREPAINT:START -->
+  <script>
+/* Route first-time visitors to the best Yomi locale and remember manual choice. */
+(function () {
+  var root = document.documentElement;
+  var storageKey = 'rk-locale';
+
+  function getPreference() {
+    try { return localStorage.getItem(storageKey); } catch (_) { return null; }
+  }
+
+  function setPreference(locale) {
+    try { localStorage.setItem(storageKey, locale); } catch (_) {}
+  }
+
+  var preferred = getPreference();
+  var languages = navigator.languages || [navigator.language || ''];
+  var browserPrefersChinese = languages.some(function (language) {
+    return /^zh(?:-|$)/i.test(language);
+  });
+
+  if (
+    root.hasAttribute('data-locale-autodetect') &&
+    root.dataset.localeAlternate &&
+    (preferred === 'zh-Hant-TW' || (!preferred && browserPrefersChinese))
+  ) {
+    window.location.replace(root.dataset.localeAlternate + window.location.search + window.location.hash);
+    return;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-locale-target]');
+    if (link) setPreference(link.dataset.localeTarget);
+  });
+
+  window.rkSetLocalePreference = setPreference;
+})();
+  </script>
+  <script>
+/* Apply persisted display preferences before first paint. */
+(function () {
+  try {
+    var root = document.documentElement;
+    var storedTheme = localStorage.getItem('rk-theme');
+    var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'sumi' || (storedTheme !== 'washi' && systemDark)) {
+      root.setAttribute('data-theme', 'sumi');
+    }
+    if (root.dataset.pageLanguageMode === 'toggle' && localStorage.getItem('rk-lang') === 'zh') {
+      root.setAttribute('data-lang', 'zh');
+      root.setAttribute('lang', 'zh-Hant');
+    }
+  } catch (_) {}
+})();
+  </script>
+  <!-- YOMI_PREPAINT:END -->
+</head>
+<body class="guide-page bg-paper text-ink font-sans">
+  <div class="grain"></div>
+<!-- YOMI_SHELL:HEADER:START -->
+  <header class="site-header sticky top-0 z-30 flex items-center justify-between px-6 md:px-10 py-[15px] backdrop-blur-md border-b border-line" data-mobile-nav data-shell-page="article" data-shell-locale="en">
+    <a href="/yomi/" class="rk-shell-brand flex items-center gap-3" aria-label="Yomi home">
+      <img src="/logos/yomi.svg" alt="" width="28" height="28">
+      <span class="font-mono font-bold text-[14px]">yomi · 読み</span>
+    </a>
+    <nav class="rk-desktop-nav flex items-center gap-4 sm:gap-6 font-mono text-[12px] tracking-[0.06em] text-sub" aria-label="Primary navigation">
+      <span class="rk-controls" role="group" aria-label="Site controls" data-language-href="/yomi/zh-tw/line-bot-mcp-vs-yomi/" data-language-label="繁中" data-language-locale="zh-Hant-TW"></span>
+      <a href="/yomi/line-mcp/" class="hidden sm:inline hover:text-ink">LINE MCP guide</a>
+      <a href="/yomi/install/" class="hidden sm:inline hover:text-ink">Install</a>
+      <a href="/yomi/" class="rk-wide-nav hover:text-ink">Product home</a>
+      <a href="https://github.com/RikaiDev/yomi" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-ink text-paper px-[13px] py-[7px] rounded-[5px] hover:opacity-90 transition-opacity">★ GitHub</a>
+    </nav>
+    <button class="rk-menu-toggle" type="button" aria-expanded="false" aria-controls="yomi-mobile-menu" aria-label="Open navigation menu" data-label-open="Open navigation menu" data-label-close="Close navigation menu"><span class="rk-menu-icon" aria-hidden="true"></span></button>
+    <nav class="rk-mobile-menu" id="yomi-mobile-menu" aria-label="Mobile navigation" data-menu-title="Yomi field guide" data-menu-note="PERSONAL LINE · MODEL CONTEXT PROTOCOL" hidden>
+      <span class="rk-controls rk-mobile-utilities" role="group" aria-label="Display controls" data-theme-only></span>
+      <a href="/yomi/line-mcp/">LINE MCP guide</a>
+      <a href="/yomi/install/">Install</a>
+      <a href="/yomi/tools/">Tools</a>
+      <a href="/yomi/">Product home</a>
+      <a href="/yomi/zh-tw/line-bot-mcp-vs-yomi/" hreflang="zh-Hant-TW" data-locale-target="zh-Hant-TW">繁中</a>
+      <a href="https://github.com/RikaiDev/yomi">GitHub</a>
+    </nav>
+  </header>
+  <!-- YOMI_SHELL:HEADER:END -->
+
+  <main>
+    <article>
+      <section class="guide-hero mx-auto max-w-[960px] px-6 md:px-10 pt-16 md:pt-24 pb-16">
+        <nav class="font-mono text-[11px] text-sub tracking-[0.08em] mb-8" aria-label="Breadcrumb">
+          <a href="/">RikaiDev</a> / <a href="/yomi/">Yomi</a> / LINE Bot MCP vs Yomi
+        </nav>
+        <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-5">COMPARISON · LINE BOT MCP VS YOMI</p>
+        <h1 class="font-serif font-semibold text-[clamp(40px,7vw,76px)] leading-[1.08] tracking-[-0.01em] mb-7">LINE Bot MCP vs Yomi: which one connects your account?</h1>
+        <p class="font-sans text-[clamp(17px,2vw,21px)] leading-[1.85] text-inksoft max-w-[780px] mb-8">Both are LINE MCP servers, but they connect AI agents to different things. The official Bot MCP server operates a LINE Official Account through the Messaging API. Yomi signs in to your own personal LINE account.</p>
+        <div class="guide-answer border-l-4 border-accent bg-paper2 px-6 py-5 font-sans leading-[1.85] text-sub">
+          <strong class="text-ink">The short answer:</strong> Use the official LINE Bot MCP when you run a LINE Official Account with the Messaging API. Use Yomi when a local AI agent needs to read, search, and reply to conversations in your existing personal LINE account.
+        </div>
+      </section>
+
+      <section id="compare" class="border-y border-line bg-paper2">
+        <div class="guide-section guide-section--wide mx-auto max-w-[1100px] px-6 md:px-10 py-16 md:py-20">
+          <p class="font-mono text-[12px] tracking-[0.22em] uppercase text-accent mb-4">COMPARISON</p>
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-10">Official Bot MCP vs Yomi</h2>
+          <div class="guide-table-wrap overflow-x-auto border border-line bg-card">
+            <table class="guide-table w-full min-w-[760px] border-collapse text-left">
+              <thead class="font-mono text-[12px] tracking-[0.06em]">
+                <tr><th class="p-5 border-b border-line">Aspect</th><th class="p-5 border-b border-line">Official LINE Bot MCP</th><th class="p-5 border-b border-line">Yomi</th><th class="p-5 border-b border-line">Practical impact</th></tr>
+              </thead>
+              <tbody class="font-sans text-[14px] leading-[1.75] text-sub">
+                <tr><th class="p-5 border-b border-line text-ink">LINE account</th><td class="p-5 border-b border-line">LINE Official Account (bot)</td><td class="p-5 border-b border-line">Your personal LINE account</td><td class="p-5 border-b border-line">The Bot MCP cannot read existing personal chats; Yomi reads the chats you already have.</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">Connection</th><td class="p-5 border-b border-line">Messaging API with channel access token and webhook</td><td class="p-5 border-b border-line">Secondary device login; Yomi speaks LINE protocol directly</td><td class="p-5 border-b border-line">Yomi needs no bot account, channel token, or webhook.</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">AI client</th><td class="p-5 border-b border-line">An MCP client connected to the bot tooling</td><td class="p-5 border-b border-line">Local MCP client such as Claude Desktop, Claude Code, Cursor, or Codex</td><td class="p-5 border-b border-line">Yomi runs on your own computer and exposes 52 MCP tools over stdio.</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">Message encryption</th><td class="p-5 border-b border-line">Messages handled through the Messaging API</td><td class="p-5 border-b border-line">Letter Sealing (E2EE) decrypted on your device</td><td class="p-5 border-b border-line">Yomi keeps decryption and its search index local.</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">History</th><td class="p-5 border-b border-line">Events delivered to the bot through the API</td><td class="p-5 border-b border-line">Conversations visible to a secondary device; older 1:1 history may be missing</td><td class="p-5 border-b border-line">Yomi reports missing decryption material instead of inventing content.</td></tr>
+                <tr><th class="p-5 border-b border-line text-ink">Account risk</th><td class="p-5 border-b border-line">Governed by LINE Official Account and Messaging API policies</td><td class="p-5 border-b border-line">Unofficial; an extra client may conflict with LINE Terms of Service</td><td class="p-5 border-b border-line">Use Yomi with your own account and evaluate the risk.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">What the official LINE Bot MCP is for</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">The official LINE Bot MCP server is built around LINE Official Accounts and the Messaging API. It lets an AI agent work with a brand or service bot: replies, pushes, rich menus, and broadcasts to users who added the Official Account.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">That model is excellent for customer service, notifications, and bot workflows. It does not connect to the personal chats in your own LINE app, because those conversations are not delivered through the Messaging API.</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">What Yomi is for</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi is an open-source personal LINE MCP server. It logs in as a secondary device on your own account, handles LINE protocol and Letter Sealing (E2EE) messages directly, and exposes your conversations to a local AI agent through 52 MCP tools.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">With Yomi, an agent can summarize unread conversations, search across chats, read and send encrypted media, manage read receipts and reactions, and look up the context around a message. The search index and decryption stay on your computer.</p>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">When each one fits</h2>
+          <ul class="guide-list font-sans text-[16px] leading-[2] text-sub mb-14">
+            <li>Choose the official LINE Bot MCP for a LINE Official Account, customer support automation, or broadcast notifications driven by the Messaging API.</li>
+            <li>Choose Yomi when the AI agent should work with your existing personal LINE chats on your own machine.</li>
+            <li>Choose desktop UI automation only if you must drive the LINE desktop app itself; it depends on window state and is fragile compared with an explicit MCP tool surface.</li>
+            <li>You can use both: an Official Account bot for your business and Yomi for your personal account.</li>
+          </ul>
+      </section>
+
+      <section class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Limits and risk</h2>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">Yomi is an independent, unofficial project and is not affiliated with or endorsed by LINE. Running an additional client may conflict with LINE Terms of Service and can carry rate-limiting or account-suspension risk.</p>
+          <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE may withhold older one-to-one history or superseded group encryption keys from a secondary device. Yomi returns an explicit missing_decrypt_material error instead of fabricating placeholders.</p>
+      </section>
+
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+          <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Frequently asked questions</h2>
+          <div class="guide-faq">
+          <details>
+            <summary>Can the official LINE Bot MCP read my personal LINE chats?</summary>
+            <p>No. The official Bot MCP works with LINE Official Accounts through the Messaging API. Your existing personal chats are not part of that channel.</p>
+          </details>
+          <details>
+            <summary>Does Yomi need a LINE Official Account or a bot?</summary>
+            <p>No. Yomi logs in as a secondary device on your own LINE account. There is no bot account, channel access token, or webhook to create.</p>
+          </details>
+          <details>
+            <summary>Can I use the official Bot MCP and Yomi at the same time?</summary>
+            <p>Yes. They connect to different accounts: the Bot MCP works with a LINE Official Account, and Yomi works with your personal LINE account.</p>
+          </details>
+          <details>
+            <summary>Which one should I choose for reading unread personal messages?</summary>
+            <p>Yomi. The official Bot MCP does not see personal chats; Yomi exposes unread conversations, message search, and replies from your own account to your local MCP client.</p>
+          </details>
+          </div>
+      </section>
+
+      <section id="install" class="guide-cta yomi-cta">
+        <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
+          <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">Connect your personal LINE to an AI agent</h2>
+          <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop can install the MCPB extension for your operating system. Claude Code and other local MCP clients can run the npm package.</p>
+          <div class="flex gap-3 justify-center flex-wrap">
+            <a href="https://github.com/RikaiDev/yomi/releases/latest" class="yomi-cta__primary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">Download latest release →</a>
+            <a href="https://github.com/RikaiDev/yomi" class="yomi-cta__secondary font-mono font-medium text-[14px] px-6 py-[13px] rounded-[6px]">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+<!-- YOMI_SHELL:FOOTER:START -->
+  <footer class="guide-footer bg-deep2 text-ondarksub">
+    <div class="mx-auto max-w-[1100px] px-6 md:px-10 py-12 flex justify-between flex-wrap gap-6">
+      <div>
+        <p class="font-mono text-[13px] text-ondark">yomi · 読み</p>
+        <p class="font-mono text-[11px] mt-2">Read your LINE — and the context around it.</p>
+      </div>
+      <p class="font-mono text-[11.5px]"><a href="/yomi/" class="hover:text-accent">Product home</a> · <a href="/yomi/zh-tw/line-bot-mcp-vs-yomi/" class="hover:text-accent" data-locale-target="zh-Hant-TW">繁中</a> · <a href="https://github.com/RikaiDev/yomi" class="hover:text-accent">GitHub</a> · MIT</p>
+    </div>
+  </footer>
+  <!-- YOMI_SHELL:FOOTER:END -->
+  <script src="/assets/ui.js" defer></script>
+  <script src="/assets/yomi-release.js" defer></script>
+</body>
+</html>
