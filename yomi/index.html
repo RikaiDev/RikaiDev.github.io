@@ -9,6 +9,7 @@
   <meta name="keywords" content="Yomi, 読み, LINE MCP server, Claude Desktop extension, Claude Cowork, Claude Code MCP, Model Context Protocol, LINE AI agent, LINE E2EE, Letter Sealing, local-first, open source">
   <meta name="author" content="RikaiDev">
   <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://rikaidev.github.io/yomi/">
@@ -25,13 +26,15 @@
   <meta property="og:title" content="Yomi — the personal LINE MCP server">
   <meta property="og:description" content="Connect Claude or another local AI agent to your personal LINE chats. Read, reply, send images, and search conversations locally.">
   <meta property="og:url" content="https://rikaidev.github.io/yomi/">
-  <meta property="og:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yomi — the personal LINE MCP server">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Yomi — the personal LINE MCP server">
   <meta name="twitter:description" content="One-file Claude Desktop install. Read, reply, send images, and search your own LINE from an AI agent. Open source and local-first.">
-  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="Yomi — the personal LINE MCP server">
 
   <script id="yomi-schema" type="application/ld+json">
   {
@@ -159,7 +162,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/app.css">
-  <link rel="stylesheet" href="/assets/site.css?v=20260801-1">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-1">
   <script src="/assets/locale-router.js"></script>
   <script src="/assets/theme-init.js"></script>
 </head>
@@ -260,13 +263,16 @@
   </section>
 
   <!-- ===== marquee ===== -->
-  <div class="yomi-marquee rk-marquee border-y border-line" aria-hidden="true">
-    <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
-      <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
+  <div class="yomi-marquee border-y border-line">
+    <div class="rk-marquee" aria-hidden="true">
+      <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
+        <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
+      </div>
+      <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
+        <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
+      </div>
     </div>
-    <div class="rk-marquee__track font-mono text-[13px] tracking-[0.14em] uppercase py-3">
-      <span class="px-6">Read</span><span class="text-accent">★</span><span class="px-6">Reply</span><span class="text-accent">★</span><span class="px-6">Send images</span><span class="text-accent">★</span><span class="px-6">Mention</span><span class="text-accent">★</span><span class="px-6">Search history</span><span class="text-accent">★</span><span class="px-6">Insight</span><span class="text-accent">★</span><span class="px-6">E2EE local</span><span class="text-accent">★</span><span class="px-6">MCP · stdio</span><span class="text-accent">★</span><span class="px-6">No bot account</span><span class="text-accent">★</span><span class="px-6">MIT</span><span class="text-accent">★</span>
-    </div>
+    <button class="rk-marquee-toggle" type="button" aria-pressed="false" aria-label="Pause scrolling text" hidden>❚❚</button>
   </div>
 
   <!-- ===== install ===== -->

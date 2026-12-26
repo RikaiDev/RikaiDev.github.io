@@ -20,6 +20,7 @@ const count = (source, text) => source.split(text).length - 1;
 const requireText = (source, text, file, message) => {
   if (!source.includes(text)) errors.push(`${file}: ${message}`);
 };
+const expectedLanguage = (page) => (page.lang === 'en' ? 'en' : 'zh-Hant-TW');
 
 function decodeEntities(text) {
   return text
@@ -32,12 +33,39 @@ function decodeEntities(text) {
 
 const htmlText = (html) => decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
-function visibleFaq(source, lang) {
+function visibleFaq(source, page) {
   const section = source.match(/<section id="faq"[\s\S]*?<\/section>/)?.[0];
   if (!section) return null;
-  const questions = Array.from(section.matchAll(new RegExp(`<h3[^>]*data-t lang="${lang}"[^>]*>([\\s\\S]*?)</h3>`, 'g'))).map((match) => htmlText(match[1]));
-  const answers = Array.from(section.matchAll(new RegExp(`<p[^>]*data-t lang="${lang}"[^>]*>([\\s\\S]*?)</p>`, 'g'))).map((match) => htmlText(match[1]));
-  return { questions, answers };
+  if (page.guide) {
+    return {
+      questions: Array.from(section.matchAll(/<summary[^>]*>([\s\S]*?)<\/summary>/g)).map((match) => htmlText(match[1])),
+      answers: Array.from(section.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)).map((match) => htmlText(match[1])),
+    };
+  }
+  const lang = page.lang === 'en' ? 'en' : 'zh';
+  return {
+    questions: Array.from(section.matchAll(new RegExp(`<h3[^>]*data-t lang="${lang}"[^>]*>([\\s\\S]*?)</h3>`, 'g'))).map((match) => htmlText(match[1])),
+    answers: Array.from(section.matchAll(new RegExp(`<p[^>]*data-t lang="${lang}"[^>]*>([\\s\\S]*?)</p>`, 'g'))).map((match) => htmlText(match[1])),
+  };
+}
+
+function checkFaq(page, source, faq) {
+  const language = expectedLanguage(page);
+  if (faq.inLanguage !== language) errors.push(`${page.file}: FAQPage inLanguage must be ${language}`);
+  if (faq['@id'] !== `${page.canonical}#faq`) errors.push(`${page.file}: FAQPage @id must be ${page.canonical}#faq`);
+  const visible = visibleFaq(source, page);
+  if (!visible) {
+    errors.push(`${page.file}: visible FAQ section is missing`);
+    return;
+  }
+  const schemaQuestions = (faq.mainEntity || []).map((item) => htmlText(String(item.name || '')));
+  const schemaAnswers = (faq.mainEntity || []).map((item) => htmlText(String(item.acceptedAnswer?.text || '')));
+  if (JSON.stringify(schemaQuestions) !== JSON.stringify(visible.questions)) {
+    errors.push(`${page.file}: FAQPage questions must match the visible FAQ`);
+  }
+  if (JSON.stringify(schemaAnswers) !== JSON.stringify(visible.answers)) {
+    errors.push(`${page.file}: FAQPage answers must match the visible FAQ`);
+  }
 }
 
 function structureOf(main) {
@@ -75,8 +103,12 @@ for (const page of pages) {
   requireText(source, 'hreflang="zh-Hant-TW"', page.file, 'Traditional Chinese hreflang missing');
   requireText(source, 'hreflang="x-default"', page.file, 'x-default hreflang missing');
   requireText(source, 'data-language-href=', page.file, 'route-based language switch missing');
+  requireText(source, '<meta name="color-scheme" content="light dark">', page.file, 'color-scheme meta missing');
   if (count(source, '<header ') !== 1) errors.push(`${page.file}: expected exactly one header`);
   if (count(source, '<footer ') !== 1) errors.push(`${page.file}: expected exactly one footer`);
+
+  const ogImage = source.match(/<meta property="og:image" content="([^"]+)"/)?.[1] || '';
+  if (!ogImage.endsWith('.png')) errors.push(`${page.file}: og:image must point to a raster PNG`);
 
   const h1s = source.match(/<h1\b[^>]*>/g) || [];
   if (h1s.length !== 1) errors.push(`${page.file}: expected exactly one h1, found ${h1s.length}`);
@@ -84,6 +116,31 @@ for (const page of pages) {
 
   if (page.guide) {
     if (source.includes('data-t lang=')) errors.push(`${page.file}: guide content must not use client-side language swapping`);
+    const schemaMatch = source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!schemaMatch) {
+      errors.push(`${page.file}: JSON-LD block is missing`);
+    } else {
+      try {
+        const graph = JSON.parse(schemaMatch[1])['@graph'] || [];
+        const article = graph.find((entry) => entry['@type'] === 'TechArticle');
+        const faq = graph.find((entry) => entry['@type'] === 'FAQPage');
+        const language = expectedLanguage(page);
+        if (!article) {
+          errors.push(`${page.file}: TechArticle schema is missing`);
+        } else {
+          if (article.inLanguage !== language) errors.push(`${page.file}: TechArticle inLanguage must be ${language}`);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(article.dateModified || '')) {
+            errors.push(`${page.file}: TechArticle dateModified must be YYYY-MM-DD`);
+          } else if (sitemapDates.get(page.canonical) !== article.dateModified) {
+            errors.push(`${page.file}: sitemap lastmod must match TechArticle dateModified (${article.dateModified})`);
+          }
+        }
+        if (!faq) errors.push(`${page.file}: FAQPage schema is missing`);
+        else checkFaq(page, source, faq);
+      } catch (error) {
+        errors.push(`${page.file}: JSON-LD is not valid JSON (${error.message})`);
+      }
+    }
     const main = source.match(/<main>([\s\S]*?)<\/main>/)?.[1] || '';
     guideStructures.push({ file: page.file, structure: structureOf(main) });
   } else if (page.family === 'home') {
@@ -91,6 +148,7 @@ for (const page of pages) {
     if (h1s.length === 1 && !new RegExp(`<h1\\b[^>]*data-t lang="${langCode}"`).test(h1s[0])) {
       errors.push(`${page.file}: h1 must be the visible ${langCode} heading`);
     }
+    if (!source.includes('rk-marquee-toggle')) errors.push(`${page.file}: marquee pause control is missing`);
 
     const schemaMatch = source.match(/<script id="yomi-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/);
     if (!schemaMatch) {
@@ -105,7 +163,6 @@ for (const page of pages) {
       if (graph) {
         const software = graph.find((entry) => entry['@type'] === 'SoftwareApplication');
         const faq = graph.find((entry) => entry['@type'] === 'FAQPage');
-        const expectedLanguage = page.lang === 'en' ? 'en' : 'zh-Hant-TW';
         if (!software) {
           errors.push(`${page.file}: SoftwareApplication schema is missing`);
         } else {
@@ -115,7 +172,7 @@ for (const page of pages) {
           }
           if (software.url !== page.canonical) errors.push(`${page.file}: schema url must equal the canonical URL`);
           if (software['@id'] !== `${page.canonical}#software`) errors.push(`${page.file}: schema @id must be ${page.canonical}#software`);
-          if (software.inLanguage !== expectedLanguage) errors.push(`${page.file}: schema inLanguage must be ${expectedLanguage}`);
+          if (software.inLanguage !== expectedLanguage(page)) errors.push(`${page.file}: schema inLanguage must be ${expectedLanguage(page)}`);
           if (!/^\d{4}-\d{2}-\d{2}$/.test(software.dateModified || '')) {
             errors.push(`${page.file}: schema dateModified must be YYYY-MM-DD`);
           } else if (sitemapDates.get(page.canonical) !== software.dateModified) {
@@ -123,25 +180,8 @@ for (const page of pages) {
           }
           homeSchemas.push({ file: page.file, softwareVersion: software.softwareVersion, dateModified: software.dateModified });
         }
-        if (!faq) {
-          errors.push(`${page.file}: FAQPage schema is missing`);
-        } else {
-          if (faq.inLanguage !== expectedLanguage) errors.push(`${page.file}: FAQPage inLanguage must be ${expectedLanguage}`);
-          if (faq['@id'] !== `${page.canonical}#faq`) errors.push(`${page.file}: FAQPage @id must be ${page.canonical}#faq`);
-          const visible = visibleFaq(source, page.lang === 'en' ? 'en' : 'zh');
-          if (!visible) {
-            errors.push(`${page.file}: visible FAQ section is missing`);
-          } else {
-            const schemaQuestions = (faq.mainEntity || []).map((item) => htmlText(String(item.name || '')));
-            const schemaAnswers = (faq.mainEntity || []).map((item) => htmlText(String(item.acceptedAnswer?.text || '')));
-            if (JSON.stringify(schemaQuestions) !== JSON.stringify(visible.questions)) {
-              errors.push(`${page.file}: FAQPage questions must match the visible FAQ`);
-            }
-            if (JSON.stringify(schemaAnswers) !== JSON.stringify(visible.answers)) {
-              errors.push(`${page.file}: FAQPage answers must match the visible FAQ`);
-            }
-          }
-        }
+        if (!faq) errors.push(`${page.file}: FAQPage schema is missing`);
+        else checkFaq(page, source, faq);
       }
     }
 

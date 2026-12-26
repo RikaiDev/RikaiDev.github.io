@@ -7,7 +7,9 @@
   <meta name="description" content="LINE MCP 完整繁中指南：比較 LINE 官方 Bot MCP、桌面自動化與 Yomi 個人 LINE MCP server，了解個人帳號、訊息讀取、E2EE、本機搜尋與安裝方式。">
   <meta name="author" content="RikaiDev">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#F2EEE5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://rikaidev.github.io/yomi/zh-tw/line-mcp/">
   <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/line-mcp/">
   <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/line-mcp/">
@@ -19,11 +21,15 @@
   <meta property="og:title" content="LINE MCP 是什麼？連接個人 LINE 與 AI 的完整指南">
   <meta property="og:description" content="比較官方 Bot MCP、桌面自動化與 Yomi，找到適合個人 LINE 帳號的 AI 連接方式。">
   <meta property="og:url" content="https://rikaidev.github.io/yomi/zh-tw/line-mcp/">
-  <meta property="og:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LINE MCP 是什麼？個人 LINE × AI 完整指南">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LINE MCP 是什麼？個人 LINE × AI 完整指南">
   <meta name="twitter:description" content="LINE MCP 三種做法完整比較：官方 Bot、桌面自動化與 Yomi。">
-  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">
+  <meta name="twitter:image:alt" content="LINE MCP 是什麼？個人 LINE × AI 完整指南">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +41,7 @@
         "description": "比較 LINE 官方 Bot MCP、桌面自動化與 Yomi 個人 LINE MCP server。",
         "inLanguage": "zh-Hant-TW",
         "datePublished": "2026-07-29",
-        "dateModified": "2026-07-29",
+        "dateModified": "2026-12-26",
         "mainEntityOfPage": "https://rikaidev.github.io/yomi/zh-tw/line-mcp/",
         "author": {"@type": "Organization", "name": "RikaiDev", "url": "https://rikaidev.github.io/"}
       },
@@ -49,6 +55,8 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/zh-tw/line-mcp/#faq",
+        "inLanguage": "zh-Hant-TW",
         "mainEntity": [
           {"@type": "Question", "name": "LINE MCP 是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "LINE MCP 是把支援 Model Context Protocol 的 AI agent 連接到 LINE 能力的 MCP server。不同實作可能操作 LINE Official Account、桌面應用程式，或像 Yomi 一樣連接使用者自己的個人帳號。"}},
           {"@type": "Question", "name": "LINE 官方 Bot MCP 能讀取我的個人聊天嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不能把兩者視為同一件事。官方 Bot MCP 主要透過 Messaging API 操作 LINE Official Account；個人帳號既有聊天需要不同的連接方式。"}},
@@ -63,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/app.css">
-  <link rel="stylesheet" href="/assets/site.css?v=20260801-1">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-1">
   <script src="/assets/locale-router.js"></script>
   <script src="/assets/theme-init.js"></script>
 </head>
@@ -149,9 +157,31 @@
         <p class="font-sans text-[16px] leading-[1.95] text-sub">此外，LINE 不一定會把較舊的一對一歷史或已輪替的群組加密金鑰提供給次要裝置。Yomi 會明確回報缺少解密材料，不會捏造無法讀取的內容。</p>
       </section>
 
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">常見問題</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>LINE MCP 是什麼？</summary>
+            <p>LINE MCP 是把支援 Model Context Protocol 的 AI agent 連接到 LINE 能力的 MCP server。不同實作可能操作 LINE Official Account、桌面應用程式，或像 Yomi 一樣連接使用者自己的個人帳號。</p>
+          </details>
+          <details>
+            <summary>LINE 官方 Bot MCP 能讀取我的個人聊天嗎？</summary>
+            <p>不能把兩者視為同一件事。官方 Bot MCP 主要透過 Messaging API 操作 LINE Official Account；個人帳號既有聊天需要不同的連接方式。</p>
+          </details>
+          <details>
+            <summary>Yomi 需要 LINE Bot 或 Messaging API 嗎？</summary>
+            <p>不需要。Yomi 以次要裝置登入使用者自己的 LINE 帳號，直接處理協定與 Letter Sealing 訊息。Yomi 是非官方專案，使用者應自行評估帳號風險。</p>
+          </details>
+          <details>
+            <summary>Yomi 的 LINE 訊息會送到雲端嗎？</summary>
+            <p>Yomi 在使用者裝置上解密訊息與媒體，搜尋索引也保留在本機。它仍需與 LINE 通訊以存取帳號。第一次語意搜尋會下載 embedding 模型，但不會把 LINE 訊息內容送到模型來源。</p>
+          </details>
+        </div>
+      </section>
+
       <section id="install" class="guide-cta yomi-cta">
         <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
-          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.4.1</span> · OPEN SOURCE</p>
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
           <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">把個人 LINE 接上你的 AI agent</h2>
           <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop 可直接安裝對應作業系統的 MCPB 擴充套件；Claude Code 與其他本機 MCP client 可使用 npm 套件。</p>
           <div class="flex gap-3 justify-center flex-wrap">

@@ -14,10 +14,10 @@
   function theme() { return root.getAttribute('data-theme') === 'sumi' ? 'sumi' : 'washi'; }
   function lang()  { return root.getAttribute('data-lang')  === 'zh'   ? 'zh'   : 'en'; }
 
-  function applyTheme(t) {
+  function applyTheme(t, persist) {
     if (t === 'sumi') root.setAttribute('data-theme', 'sumi');
     else root.removeAttribute('data-theme');
-    set(K.theme, t);
+    if (persist !== false) set(K.theme, t);
   }
   function applyLang(l) {
     if (l === 'zh') { root.setAttribute('data-lang', 'zh'); root.setAttribute('lang', 'zh-Hant'); }
@@ -71,7 +71,8 @@
   function reveal() {
     var els = document.querySelectorAll('[data-reveal]');
     if (!els.length) return;
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('rk-reveal');
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
@@ -135,7 +136,36 @@
     });
   }
 
-  function init() { build(); reveal(); mobileNav(); }
+  function marquee() {
+    document.querySelectorAll('.yomi-marquee').forEach(function (wrapper) {
+      var marquee = wrapper.querySelector('.rk-marquee');
+      var button = wrapper.querySelector('.rk-marquee-toggle');
+      if (!marquee || !button) return;
+      function sync() {
+        var paused = wrapper.classList.contains('is-paused');
+        button.hidden = false;
+        button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        button.textContent = paused ? '▶' : '❚❚';
+        button.setAttribute('aria-label', paused ? 'Play scrolling text' : 'Pause scrolling text');
+      }
+      button.addEventListener('click', function () {
+        wrapper.classList.toggle('is-paused');
+        sync();
+      });
+      sync();
+    });
+  }
+
+  var colorScheme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (colorScheme && colorScheme.addEventListener) {
+    colorScheme.addEventListener('change', function () {
+      if (get(K.theme, null)) return;
+      applyTheme(colorScheme.matches ? 'sumi' : 'washi', false);
+      syncAll();
+    });
+  }
+
+  function init() { build(); reveal(); marquee(); mobileNav(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

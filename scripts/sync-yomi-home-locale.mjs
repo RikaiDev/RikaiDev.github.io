@@ -169,6 +169,31 @@ expected = replaceOrFail(
   'twitter:description',
 );
 
+expected = replaceOrFail(
+  expected,
+  '<meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">',
+  '<meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">',
+  'og:image',
+);
+expected = replaceOrFail(
+  expected,
+  '<meta property="og:image:alt" content="Yomi — the personal LINE MCP server">',
+  '<meta property="og:image:alt" content="Yomi — 個人 LINE MCP server">',
+  'og:image:alt',
+);
+expected = replaceOrFail(
+  expected,
+  '<meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">',
+  '<meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi-zh.png">',
+  'twitter:image',
+);
+expected = replaceOrFail(
+  expected,
+  '<meta name="twitter:image:alt" content="Yomi — the personal LINE MCP server">',
+  '<meta name="twitter:image:alt" content="Yomi — 個人 LINE MCP server">',
+  'twitter:image:alt',
+);
+
 // The page-language hero stays the only h1; the alternate language is a paragraph.
 const heroTitlePattern = /<h1 class="(yomi-hero__title yomi-hero__title--en[^"]*)" data-t lang="en">([\s\S]*?)<\/h1>\s*<p class="(yomi-hero__title yomi-hero__title--zh[^"]*)" data-t lang="zh">([\s\S]*?)<\/p>/;
 if (!heroTitlePattern.test(expected)) {

@@ -7,7 +7,9 @@
   <meta name="description" content="A practical guide to LINE MCP servers. Compare LINE's official Bot MCP, desktop automation, and Yomi for personal LINE accounts, local E2EE decryption, search, and replies.">
   <meta name="author" content="RikaiDev">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#F2EEE5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2EEE5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://rikaidev.github.io/yomi/line-mcp/">
   <link rel="alternate" hreflang="en" href="https://rikaidev.github.io/yomi/line-mcp/">
   <link rel="alternate" hreflang="zh-Hant-TW" href="https://rikaidev.github.io/yomi/zh-tw/line-mcp/">
@@ -19,11 +21,15 @@
   <meta property="og:title" content="What Is a LINE MCP Server? A Guide to Personal LINE and AI">
   <meta property="og:description" content="Compare the official Bot MCP, desktop automation, and Yomi to choose the right way to connect LINE to an AI agent.">
   <meta property="og:url" content="https://rikaidev.github.io/yomi/line-mcp/">
-  <meta property="og:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta property="og:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What is a LINE MCP server? Personal LINE and AI guide">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What Is a LINE MCP Server? Personal LINE and AI Guide">
   <meta name="twitter:description" content="Three approaches compared: the official LINE Bot MCP, desktop automation, and Yomi.">
-  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og.svg">
+  <meta name="twitter:image" content="https://rikaidev.github.io/assets/og-yomi.png">
+  <meta name="twitter:image:alt" content="What is a LINE MCP server? Personal LINE and AI guide">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -35,7 +41,7 @@
         "description": "A comparison of LINE's official Bot MCP, desktop automation, and the Yomi personal LINE MCP server.",
         "inLanguage": "en",
         "datePublished": "2026-07-29",
-        "dateModified": "2026-07-29",
+        "dateModified": "2026-12-26",
         "mainEntityOfPage": "https://rikaidev.github.io/yomi/line-mcp/",
         "author": {"@type": "Organization", "name": "RikaiDev", "url": "https://rikaidev.github.io/"}
       },
@@ -49,6 +55,8 @@
       },
       {
         "@type": "FAQPage",
+        "@id": "https://rikaidev.github.io/yomi/line-mcp/#faq",
+        "inLanguage": "en",
         "mainEntity": [
           {"@type": "Question", "name": "What is a LINE MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "A LINE MCP server connects an AI agent that supports the Model Context Protocol to LINE capabilities. Implementations may operate a LINE Official Account, automate the desktop app, or connect to a user's personal account, as Yomi does."}},
           {"@type": "Question", "name": "Can the official LINE Bot MCP read my personal chats?", "acceptedAnswer": {"@type": "Answer", "text": "The official Bot MCP is designed around LINE Official Accounts and the Messaging API. A user's existing personal chats require a different connection model."}},
@@ -63,7 +71,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/app.css">
-  <link rel="stylesheet" href="/assets/site.css?v=20260801-1">
+  <link rel="stylesheet" href="/assets/site.css?v=20261226-1">
   <script src="/assets/locale-router.js"></script>
   <script src="/assets/theme-init.js"></script>
 </head>
@@ -149,9 +157,31 @@
         <p class="font-sans text-[16px] leading-[1.95] text-sub">LINE may also withhold older one-to-one history or superseded group encryption keys from a secondary device. Yomi reports missing decryption material instead of inventing content it cannot read.</p>
       </section>
 
+      <section id="faq" class="guide-section guide-section--article mx-auto max-w-[960px] px-6 md:px-10 py-16 md:py-20">
+        <h2 class="font-serif font-medium text-[clamp(30px,4vw,50px)] mb-8">Frequently asked questions</h2>
+        <div class="guide-faq">
+          <details>
+            <summary>What is a LINE MCP server?</summary>
+            <p>A LINE MCP server connects an AI agent that supports the Model Context Protocol to LINE capabilities. Implementations may operate a LINE Official Account, automate the desktop app, or connect to a user's personal account, as Yomi does.</p>
+          </details>
+          <details>
+            <summary>Can the official LINE Bot MCP read my personal chats?</summary>
+            <p>The official Bot MCP is designed around LINE Official Accounts and the Messaging API. A user's existing personal chats require a different connection model.</p>
+          </details>
+          <details>
+            <summary>Does Yomi require a LINE bot or the Messaging API?</summary>
+            <p>No. Yomi logs into the user's own LINE account as a secondary device and handles LINE's protocol and Letter Sealing messages directly. Yomi is unofficial, so users should evaluate the account risk.</p>
+          </details>
+          <details>
+            <summary>Does Yomi send LINE messages to the cloud?</summary>
+            <p>Yomi decrypts messages and media on the user's device and keeps its search index local. It still communicates with LINE to access the account. The first semantic search downloads an embedding model but sends no LINE message content to the model source.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="install" class="guide-cta yomi-cta">
         <div class="mx-auto max-w-[900px] px-6 md:px-10 py-20 text-center">
-          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.4.1</span> · OPEN SOURCE</p>
+          <p class="font-mono text-[12px] tracking-[0.22em] mb-4">YOMI v<span data-yomi-version>0.7.32</span> · OPEN SOURCE</p>
           <h2 class="font-serif font-semibold text-[clamp(34px,6vw,64px)] leading-[1.1] mb-6">Connect your personal LINE to an AI agent</h2>
           <p class="font-sans text-[16px] leading-[1.8] max-w-[680px] mx-auto mb-8">Claude Desktop can install the MCPB extension for your operating system. Claude Code and other local MCP clients can run the npm package.</p>
           <div class="flex gap-3 justify-center flex-wrap">

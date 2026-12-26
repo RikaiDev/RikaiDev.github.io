@@ -25,13 +25,13 @@ Claude Code users run:
 
     claude mcp add yomi -- npx @rikaidev/yomi
 
-The npm path requires Node.js 24 or newer. Bun is not required.
+The npm path requires Node.js 22.13 or newer (except 23.0–23.3). Bun is not required.
 
 ## Product facts
 
 - Yomi targets personal LINE accounts and existing conversations. LINE's
   official Bot MCP server targets LINE Official Accounts through the Messaging API.
-- Yomi exposes 41 MCP tools.
+- Yomi exposes 52 MCP tools.
 - `get_insight` returns a compact context network (encoded as TOON) — cross-chat
   connectors and their bridges, per-conversation reply rhythm, and the
   conversations whose latest message is not the user's, ranked by how overdue
